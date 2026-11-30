@@ -84,6 +84,17 @@ html.ph #card #tskip{padding-left:0}
 #papers.big .L{font-size:18pt;width:32px;height:32px;line-height:28px}
 #papers.big .L svg{left:-5px;top:-5px;width:42px;height:42px}
 #tb #fz svg{display:inline-block;vertical-align:-2px;margin-left:4px}
+#card.hi{width:min(420px,calc(100% - 24px));text-align:center;padding:22px 22px 18px;border-top:8px solid #1d6fe8;border-radius:20px}
+#card.hi h2{font-size:27px;margin:4px 0 12px;color:#1d6fe8}
+#card.hi p{font-size:18px;line-height:1.55;white-space:pre-line;margin-bottom:16px}
+#card.hi #tback{display:none}
+@media (min-width:700px){
+html.ph #card.hi{width:720px;padding:38px 36px 28px;border-top-width:14px;border-radius:30px}
+html.ph #card.hi h2{font-size:50px}
+html.ph #card.hi p{font-size:34px}
+}
+#card.hi svg.cap{display:block;width:2em;height:2em;margin:0 auto 4px}
+#card.hi svg.spk{width:1.15em;height:1.15em;vertical-align:-.2em;color:#1d6fe8}
 @media print{
 #tour{display:none!important}
 @page{size:A4;margin:0}
@@ -332,7 +343,7 @@ document.getElementById("fz").onclick=function(){
   if(at!==null)window.scrollBy(0,-document.getElementById("tb").offsetHeight-8);
 };
 var STEPS=[
- {h:"Welcome!",x:"This is your CSAM 211 practice exam with 35 questions. Here is a quick tour of everything you can do."},
+ {h:"Welcome",x:"CSAM 211 practice exam to mga par, basahin nyo nalang tutorial kung pano to, check nyo nalang kung may error (Final review na'to so expected na nareview nyo na Yung nasa practice exam sa Leon's).\n\nSana makatulonggg, papass tayong lahattt"},
  {t:"#papers .qq:nth-child(2)",pm:false,h:"Answer a question",x:"Tap or click a letter (A to D) to circle your answer. Tap it again to remove it, or tap another letter to change it."},
  {h:"Full screen and zoom",x:"On supported browsers, tapping anywhere turns on full screen. Use your back gesture or the Esc key to leave. On a phone, pinch with two fingers to zoom."},
  {t:"#pmb",pm:false,h:"Yellow pad",x:"Prefer to write your answers on a separate sheet? This button turns the yellow pad on and off."},
@@ -369,7 +380,12 @@ function show(i){
   ti=i;var st=STEPS[i];
   var want=st.pm===undefined?saved.pm:st.pm;if(pm!==want)setPm(want);
   if(want){pad.classList.remove("shut");$("tab").textContent="›";}
-  $("tc").textContent="Step "+(i+1)+" of "+STEPS.length;$("th").textContent=st.h;$("tx").textContent=st.x;
+  $("tc").textContent="Step "+(i+1)+" of "+STEPS.length;$("th").textContent=st.h;$("tx").textContent=st.x;card.classList.toggle("hi",i===0);
+  if(i===0){
+    var A=' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+    $("th").insertAdjacentHTML("afterbegin",'<svg class="cap"'+A+'><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V17c3 2.7 9 2.7 12 0v-5.500M22 9v6"/></svg>');
+    $("tx").insertAdjacentHTML("beforeend",' <svg class="spk"'+A+'><path d="M12 3l2.200 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/></svg>');
+  }
   $("tback").style.visibility=i?"visible":"hidden";$("tnext").textContent=i===STEPS.length-1?"Done":"Next";
   window.scrollTo(0,0);place();
 }
