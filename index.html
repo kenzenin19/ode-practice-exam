@@ -564,7 +564,10 @@ var openDone=false;
 function openHint(){
   if(openDone||big||!document.documentElement.classList.contains("ph"))return;
   if(ti>=0)return;
-  openDone=true;pointHint("fz","Tap Txt \u2191 for bigger text");
+  var c=0;try{c=+localStorage.getItem("txtHintOpens")||0;}catch(e){}
+  if(c>=6){openDone=true;return;}
+  openDone=true;try{localStorage.setItem("txtHintOpens",String(c+1));}catch(e){}
+  pointHint("fz","Tap Txt \u2191 for bigger text");
 }
 function remTick(){
   if(ti<0&&!curHint&&!document.hidden){
