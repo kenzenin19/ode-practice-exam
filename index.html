@@ -113,7 +113,7 @@ body{background:#fff}#tb{display:none}#pad{display:none!important}
 }
 </style></head><body>
 <div id="tb">
-<button id="nv">↻ New</button><button id="pmb">Yellow pad</button><button id="mt">Math: On</button><button id="fz" aria-label="Make text bigger">Txt<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="help" aria-label="Show tutorial" title="Show tutorial">?</button><button id="ak">Check answers</button>
+<button id="nv">↻ Shuffle</button><button id="pmb">Yellow pad</button><button id="mt">Math: On</button><button id="fz" aria-label="Make text bigger">Txt<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="help" aria-label="Show tutorial" title="Show tutorial">?</button><button id="ak">Check answers</button>
 </div>
 <div id="papers"></div>
 <aside id="pad" class="shut"><button id="tab" aria-label="Slide pad in or out">›</button><div class="ph">Answers</div><div id="rows"></div></aside>
@@ -300,7 +300,7 @@ function tabs(){
 var tbs=document.querySelectorAll("[data-r]");
 for(var j=0;j<tbs.length;j++)tbs[j].onclick=function(){cur=this.dataset.r;tabs();render();window.scrollTo(0,0);};
 document.getElementById("nv").onclick=function(){newVer(1);tabs();render();window.scrollTo(0,0);};
-document.getElementById("ak").onclick=function(){if(!key)key=true;else{key=false;sel={};off={};clearTimeout(nt);this.classList.remove("nudge");window.scrollTo(0,0);}tabs();render();};
+document.getElementById("ak").onclick=function(){if(!key)key=true;else{key=false;sel={};off={};ver=D.map(function(x){return shuf([x.a].concat(shuf(x.w).slice(0,3)));});clearTimeout(nt);this.classList.remove("nudge");window.scrollTo(0,0);}tabs();render();};
 
 function sizePad(){document.documentElement.style.setProperty("--tbh",document.getElementById("tb").offsetHeight+"px");}
 var pad=document.getElementById("pad"),rows=document.getElementById("rows");
@@ -359,9 +359,9 @@ var STEPS=[
  {t:"#tab",pm:true,h:"Slide the pad",d:"slide",x:"Use this yellow tab to slide the pad away so you can read, then slide it back."},
  {t:"#mt",h:"Math display",d:"math",x:"Math: On shows equations in textbook style. Turn it off to see them as plain text."},
  {t:"#fz",h:"Text size",d:"txt",x:"Txt with an up arrow makes the questions and choices bigger. Txt with a down arrow brings them back to normal. Your answers stay."},
- {t:"#nv",h:"New",d:"fresh",x:"Makes a new version: it shuffles the questions and choices, and picks new wrong choices. This clears your answers."},
+ {t:"#nv",h:"Shuffle",d:"fresh",x:"Makes a new version: it shuffles the questions and choices, and picks new wrong choices. This clears your answers."},
  {t:"#ak",h:"Check answers",d:"check",x:"See your score, with a check or X on each question. Once all 35 are answered, this button pulses with a blue outline."},
- {t:"#ak",h:"Answer again",d:"again",x:"After checking, this same button says Answer again. Tap it to clear your answers and retry. Answers are locked until then, and the button lights up if you try."},
+ {t:"#ak",h:"Answer again",d:"again",x:"After checking, this same button says Answer again. Tap it to clear your answers and retry. The choices get shuffled again, but the question numbers stay the same. Answers are locked until then, and the button lights up if you try."},
  {t:"#help",h:"Need a refresher?",d:"help",x:"Tap ? any time to replay this tour. You're ready. Good luck!"}
 ];
 var ti=-1,saved=null,tour=document.getElementById("tour"),spot=document.getElementById("spot"),card=document.getElementById("card");
