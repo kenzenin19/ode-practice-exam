@@ -574,7 +574,7 @@ function openHint(){
   if(openDone||big||!isFs()||!document.documentElement.classList.contains("ph"))return;
   if(ti>=0)return;
   var c=0;try{c=+localStorage.getItem("txtHintOpens")||0;}catch(e){}
-  if(c>=6){openDone=true;return;}
+  if(c>=14){openDone=true;return;}
   openDone=true;try{localStorage.setItem("txtHintOpens",String(c+1));}catch(e){}
   pointHint("fz","Tap Txt \u2191 for bigger text");
 }
