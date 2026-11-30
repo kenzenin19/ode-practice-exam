@@ -317,7 +317,7 @@ function tabs(){
 var tbs=document.querySelectorAll("[data-r]");
 for(var j=0;j<tbs.length;j++)tbs[j].onclick=function(){cur=this.dataset.r;tabs();render();window.scrollTo(0,0);};
 document.getElementById("nv").onclick=function(){newVer(1);tabs();render();window.scrollTo(0,0);};
-document.getElementById("ak").onclick=function(){if(!key)key=true;else{key=false;sel={};off={};ver=D.map(mk);clearTimeout(nt);this.classList.remove("nudge");window.scrollTo(0,0);if(remOk("nv")&&Math.random()<0.46)setTimeout(function(){pointHint("nv",REM.nv.t);},300);}tabs();render();};
+document.getElementById("ak").onclick=function(){if(!key)key=true;else{key=false;sel={};off={};ver=D.map(mk);clearTimeout(nt);this.classList.remove("nudge");window.scrollTo(0,0);if(Math.random()<0.46)setTimeout(function(){pointHint("nv",REM.nv.t);},300);}tabs();render();};
 
 function sizePad(){document.documentElement.style.setProperty("--tbh",document.getElementById("tb").offsetHeight+"px");}
 var pad=document.getElementById("pad"),rows=document.getElementById("rows");
