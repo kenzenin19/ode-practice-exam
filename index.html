@@ -23,7 +23,7 @@ body{margin:0;background:var(--bd);color:var(--fg);font:15px system-ui,sans-seri
 .hd .ln span{flex:1;border-bottom:1px solid #111;white-space:nowrap}
 .hd .ln span.s{flex:0 0 120px}
 .ins{border:1px solid #111;padding:5px 9px;font-size:11pt;margin-bottom:12px}
-.qq{margin:0 0 13px;position:relative}.mk{position:absolute;left:-6mm;top:-16px;mix-blend-mode:multiply;pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.mk svg{display:block}
+.qq{margin:0 0 13px;position:relative;font-size:12.5pt}.mk{position:absolute;left:-6mm;top:-16px;mix-blend-mode:multiply;pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.mk svg{display:block}
 .qt{display:flex;gap:6px;margin-bottom:5px}.qt b{flex:0 0 auto;min-width:24px}
 .op{display:flex;gap:8px;align-items:center;margin:3px 0 3px 26px;cursor:pointer;padding:1px 0}
 .L{flex:0 0 auto;width:24px;height:24px;border:2px solid transparent;border-radius:50%;text-align:center;line-height:20px;font-weight:bold;font-size:11.5pt}
@@ -103,7 +103,14 @@ html.ph #card.hi p{font-size:34px}
 }
 #card.hi svg.cap{display:block;width:2em;height:2em;margin:0 auto 4px}
 #card.hi svg.spk{width:1.15em;height:1.15em;vertical-align:-.2em;color:#1d6fe8}
+.hint{position:fixed;z-index:7;pointer-events:none;color:#2a1f00}
+.hint svg{display:block;width:28px;height:40px;color:var(--fg);animation:hb 1.6s ease-in-out infinite}
+.hint .n{position:relative;display:block;max-width:calc(100vw - 16px);background:#f7cf4a;padding:7px 36px 8px 12px;border-radius:2px;box-shadow:0 2px 6px #0004;transform:rotate(-1.2deg);font:700 22px/1.1 Caveat,"Segoe Print","Bradley Hand",cursive}
+.hint button{position:absolute;top:0;right:0;width:34px;height:34px;border:0;background:none;color:#2a1f00;font:400 24px/1 system-ui,sans-serif;cursor:pointer;pointer-events:auto}
+@keyframes hb{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+#tb button.glow{outline:2px solid var(--fg);outline-offset:3px}
 @media print{
+.hint{display:none!important}
 #tour{display:none!important}
 @page{size:A4;margin:0}
 body{background:#fff}#tb{display:none}#pad{display:none!important}
@@ -300,7 +307,7 @@ function tabs(){
 var tbs=document.querySelectorAll("[data-r]");
 for(var j=0;j<tbs.length;j++)tbs[j].onclick=function(){cur=this.dataset.r;tabs();render();window.scrollTo(0,0);};
 document.getElementById("nv").onclick=function(){newVer(1);tabs();render();window.scrollTo(0,0);};
-document.getElementById("ak").onclick=function(){if(!key)key=true;else{key=false;sel={};off={};ver=D.map(function(x){return shuf([x.a].concat(shuf(x.w).slice(0,3)));});clearTimeout(nt);this.classList.remove("nudge");window.scrollTo(0,0);}tabs();render();};
+document.getElementById("ak").onclick=function(){if(!key)key=true;else{key=false;sel={};off={};ver=D.map(function(x){return shuf([x.a].concat(shuf(x.w).slice(0,3)));});clearTimeout(nt);this.classList.remove("nudge");window.scrollTo(0,0);if(remOk("nv"))setTimeout(function(){pointHint("nv",REM.nv.t);},300);}tabs();render();};
 
 function sizePad(){document.documentElement.style.setProperty("--tbh",document.getElementById("tb").offsetHeight+"px");}
 var pad=document.getElementById("pad"),rows=document.getElementById("rows");
@@ -519,6 +526,45 @@ $("tback").onclick=function(){if(ti>0)show(ti-1);};
 $("tskip").onclick=endTour;
 document.addEventListener("keydown",function(e){if(e.key==="Escape")endTour();});
 tour.addEventListener("touchmove",function(e){if(!e.target.closest("#card")&&e.touches.length<2)e.preventDefault();},{passive:false});
+var curHint=null,HSVG='<svg viewBox="0 0 28 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 38C8 27 19 17 13 4"/><path d="M6 12L13 4L21 11"/></svg>';
+function pointHint(id,text){
+  if(curHint)curHint();
+  var de=document.documentElement,btn=$(id),h=document.createElement("div");
+  h.className="hint";h.style.left="0px";h.innerHTML=HSVG+'<span class="n"><span></span><button type="button" aria-label="Close">\u00d7</button></span>';
+  h.querySelector(".n span").textContent=text;
+  var r=btn.getBoundingClientRect(),W=de.clientWidth,cx=r.left+r.width/2;
+  h.style.top=(r.bottom+2)+"px";document.body.appendChild(h);btn.classList.add("glow");
+  var w=h.offsetWidth,l=Math.max(8,Math.min(W-8-w,cx-w/2));
+  h.style.left=l+"px";h.querySelector("svg").style.marginLeft=Math.max(0,Math.min(w-28,cx-l-14))+"px";
+  var last=0,t;
+  function hide(){clearTimeout(t);if(h.parentNode)h.parentNode.removeChild(h);btn.classList.remove("glow");document.removeEventListener("pointerdown",tp,true);if(curHint===hide)curHint=null;}
+  function tp(e){
+    var now=Date.now();
+    if(e.target.closest&&e.target.closest(".hint button")){return;}
+    if(e.target.closest&&e.target.closest("#"+id)){hide();return;}
+    if(now-last<450){hide();return;}
+    last=now;
+  }
+  h.querySelector("button").onclick=hide;
+  t=setTimeout(hide,9000);document.addEventListener("pointerdown",tp,true);curHint=hide;
+}
+var REM={nv:{n:3,t:"Tap Shuffle to mix the numbers"},pmb:{n:2,t:"Tap Yellow pad to write answers on a pad"},mt:{n:3,t:"Tap Math to change how equations look"},fz:{n:4,t:"Tap Txt for bigger text"},help:{n:1,t:"Tap ? to replay the tutorial"}},taps={};
+try{taps=JSON.parse(localStorage.getItem("remTaps")||"{}")||{};}catch(e){taps={};}
+function remOk(id){return (taps[id]||0)<REM[id].n;}
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("#tb button");
+  if(!b||!REM[b.id])return;
+  taps[b.id]=(taps[b.id]||0)+1;
+  try{localStorage.setItem("remTaps",JSON.stringify(taps));}catch(x){}
+},true);
+function remTick(){
+  if(ti<0&&!curHint&&!document.hidden){
+    var ids=Object.keys(REM).filter(function(id){return remOk(id)&&!(id==="fz"&&big)&&!(id==="pmb"&&pm);});
+    if(ids.length){var id=ids[Math.floor(Math.random()*ids.length)];pointHint(id,REM[id].t);}
+  }
+  setTimeout(remTick,60000+Math.random()*150000);
+}
+function startRem(){setTimeout(remTick,60000+Math.random()*150000);}
 function replace(){place();setTimeout(place,350);}
 window.addEventListener("resize",replace);
 window.addEventListener("scroll",place,{passive:true});
@@ -528,4 +574,5 @@ if(Math.min(screen.width,screen.height)<600)document.documentElement.classList.a
 textSize();newVer();tabs();render();
 var seen=false;try{seen=localStorage.getItem("tourDone2")==="1";}catch(e){}
 if(!seen)(document.fonts?document.fonts.ready:Promise.resolve()).then(startTour);
+startRem();
 </script></body></html>
