@@ -103,10 +103,12 @@ html.ph #card.hi p{font-size:34px}
 }
 #card.hi svg.cap{display:block;width:2em;height:2em;margin:0 auto 4px}
 #card.hi svg.spk{width:1.15em;height:1.15em;vertical-align:-.2em;color:#1d6fe8}
-.hint{position:fixed;z-index:7;pointer-events:none;color:#2a1f00}
-.hint svg{display:block;width:28px;height:40px;color:var(--fg);animation:hb 1.6s ease-in-out infinite}
-.hint .n{position:relative;display:block;max-width:calc(100vw - 16px);background:#f7cf4a;padding:7px 36px 8px 12px;border-radius:2px;box-shadow:0 2px 6px #0004;transform:rotate(-1.2deg);font:700 22px/1.1 Caveat,"Segoe Print","Bradley Hand",cursive}
-.hint button{position:absolute;top:0;right:0;width:34px;height:34px;border:0;background:none;color:#2a1f00;font:400 24px/1 system-ui,sans-serif;cursor:pointer;pointer-events:auto}
+.hint{position:fixed;z-index:7;pointer-events:none;color:#fff}
+.hint svg{display:block;width:36px;height:42px;animation:hb 1.6s ease-in-out infinite;filter:drop-shadow(0 2px 2px #0005)}
+.hint .n{position:relative;display:block;max-width:calc(100vw - 16px);background:#1d6fe8;padding:7px 42px 8px 12px;border-radius:2px;box-shadow:0 2px 6px #0004;transform:rotate(-1.2deg);font:700 22px/1.1 Caveat,"Segoe Print","Bradley Hand",cursive}
+.hint button{position:absolute;top:5px;right:5px;width:28px;height:28px;padding:0;border:1.5px solid #fff;border-radius:50%;background:#fff;color:#1d6fe8;font:700 18px/1 system-ui,sans-serif;cursor:pointer;pointer-events:auto;box-shadow:0 1px 2px #0003}
+.hint button::before{content:"";position:absolute;inset:-7px}
+.hint button:hover,.hint button:active{background:#0b3f94;color:#fff}
 @keyframes hb{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 #tb button.glow{outline:2px solid var(--fg);outline-offset:3px}
 @media print{
@@ -519,6 +521,7 @@ function endTour(){
   window.scrollTo(0,saved.y);
   setTimeout(function(){document.body.classList.remove("touring");},50);
   try{localStorage.setItem("tourDone2","1");}catch(e){}
+  setTimeout(openHint,500);
 }
 $("help").onclick=startTour;
 $("tnext").onclick=function(){if(ti===STEPS.length-1)endTour();else show(ti+1);};
@@ -526,7 +529,7 @@ $("tback").onclick=function(){if(ti>0)show(ti-1);};
 $("tskip").onclick=endTour;
 document.addEventListener("keydown",function(e){if(e.key==="Escape")endTour();});
 tour.addEventListener("touchmove",function(e){if(!e.target.closest("#card")&&e.touches.length<2)e.preventDefault();},{passive:false});
-var curHint=null,HSVG='<svg viewBox="0 0 28 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 38C8 27 19 17 13 4"/><path d="M6 12L13 4L21 11"/></svg>';
+var curHint=null,HSVG='<svg viewBox="0 0 48 56"><path d="M13 5c0-5 8-5 8 0v18c1-3 7-3 7 1c1-3 7-2 7 2c1-2.500 7-2 7 2v10c0 10-6 16-15 16h-3c-6 0-9-3-13-9L5 35c-3-5 2-9 6-5l2 3z" fill="#fff" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/><path d="M21 23v9M28 25v7M35 27v6" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/></svg>';
 function pointHint(id,text){
   if(curHint)curHint();
   var de=document.documentElement,btn=$(id),h=document.createElement("div");
@@ -535,7 +538,7 @@ function pointHint(id,text){
   var r=btn.getBoundingClientRect(),W=de.clientWidth,cx=r.left+r.width/2;
   h.style.top=(r.bottom+2)+"px";document.body.appendChild(h);btn.classList.add("glow");
   var w=h.offsetWidth,l=Math.max(8,Math.min(W-8-w,cx-w/2));
-  h.style.left=l+"px";h.querySelector("svg").style.marginLeft=Math.max(0,Math.min(w-28,cx-l-14))+"px";
+  h.style.left=l+"px";h.querySelector("svg").style.marginLeft=Math.max(0,Math.min(w-36,cx-l-13))+"px";
   var last=0,t;
   function hide(){clearTimeout(t);if(h.parentNode)h.parentNode.removeChild(h);btn.classList.remove("glow");document.removeEventListener("pointerdown",tp,true);if(curHint===hide)curHint=null;}
   function tp(e){
@@ -557,6 +560,12 @@ document.addEventListener("click",function(e){
   taps[b.id]=(taps[b.id]||0)+1;
   try{localStorage.setItem("remTaps",JSON.stringify(taps));}catch(x){}
 },true);
+var openDone=false;
+function openHint(){
+  if(openDone||big||!document.documentElement.classList.contains("ph"))return;
+  if(ti>=0)return;
+  openDone=true;pointHint("fz","Tap Txt \u2191 for bigger text");
+}
 function remTick(){
   if(ti<0&&!curHint&&!document.hidden){
     var ids=Object.keys(REM).filter(function(id){return remOk(id)&&!(id==="fz"&&big)&&!(id==="pmb"&&pm);});
@@ -573,6 +582,6 @@ document.addEventListener("webkitfullscreenchange",replace);
 if(Math.min(screen.width,screen.height)<600)document.documentElement.classList.add("ph");
 textSize();newVer();tabs();render();
 var seen=false;try{seen=localStorage.getItem("tourDone2")==="1";}catch(e){}
-if(!seen)(document.fonts?document.fonts.ready:Promise.resolve()).then(startTour);
+if(!seen)(document.fonts?document.fonts.ready:Promise.resolve()).then(startTour);else setTimeout(openHint,600);
 startRem();
 </script></body></html>
