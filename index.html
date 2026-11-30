@@ -73,12 +73,20 @@ html.zm body{width:max-content;min-width:100%}html.zm #tb{width:100vw}
 #card #tnext{background:#1d6fe8;border-color:#1d6fe8;color:#fff;font-weight:600}
 #card #tskip{margin-right:auto;border:0;padding-left:0;color:#555}
 body.touring #pad{transition:none}
+#spot.soft{box-shadow:0 0 0 200vmax #0004}
+#hand{position:fixed;z-index:2;width:44px;height:52px;margin:-1px 0 0 -16px;pointer-events:none;opacity:0;transform-origin:17px 2px;transition:left .65s ease,top .65s ease,opacity .25s,transform .15s;filter:drop-shadow(0 3px 4px #0007)}
+#hand.down{transform:scale(.82)}
+#rip{position:fixed;z-index:1;width:44px;height:44px;margin:-22px 0 0 -22px;border:3px solid #1d6fe8;border-radius:50%;pointer-events:none;opacity:0}
+#rip.go{animation:rip .55s ease-out}
+@keyframes rip{from{transform:scale(.2);opacity:1}to{transform:scale(1.5);opacity:0}}
 @media (min-width:700px){
 html.ph #tb #help{width:40px}
 html.ph #card{width:640px;font-size:28px;padding:24px 28px;border-radius:22px}
 html.ph #card h2{font-size:34px}
 html.ph #card button{padding:14px 26px;border-radius:14px}
 html.ph #card #tskip{padding-left:0}
+html.ph #hand{width:80px;height:94px;margin:-2px 0 0 -29px;transform-origin:30px 3px}
+html.ph #rip{width:76px;height:76px;margin:-38px 0 0 -38px;border-width:5px}
 }
 #papers.big .qq{font-size:22pt}
 #papers.big .L{font-size:18pt;width:32px;height:32px;line-height:28px}
@@ -109,7 +117,7 @@ body{background:#fff}#tb{display:none}#pad{display:none!important}
 </div>
 <div id="papers"></div>
 <aside id="pad" class="shut"><button id="tab" aria-label="Slide pad in or out">›</button><div class="ph">Answers</div><div id="rows"></div></aside>
-<div id="tour" role="dialog" aria-modal="true" aria-labelledby="th"><div id="spot"></div><div id="card"><small id="tc"></small><h2 id="th"></h2><p id="tx"></p><div class="tn"><button id="tskip">Skip</button><button id="tback">Back</button><button id="tnext">Next</button></div></div></div>
+<div id="tour" role="dialog" aria-modal="true" aria-labelledby="th"><div id="spot"></div><div id="rip"></div><svg id="hand" viewBox="0 0 48 56" aria-hidden="true"><path d="M13 5c0-5 8-5 8 0v18c1-3 7-3 7 1c1-3 7-2 7 2c1-2.500 7-2 7 2v10c0 10-6 16-15 16h-3c-6 0-9-3-13-9L5 35c-3-5 2-9 6-5l2 3z" fill="#fff" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/><path d="M21 23v9M28 25v7M35 27v6" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/></svg><div id="card"><small id="tc"></small><h2 id="th"></h2><p id="tx"></p><div class="tn"><button id="tskip">Skip</button><button id="tback">Back</button><button id="tnext">Next</button></div></div></div>
 <script>
 var D=[{"q": "You are tracking the scalability of a newly launched decentralized network. The number of active nodes $P$ is increasing at a rate directly proportional to the current node count. Which differential equation should your load-balancer use to predict future network traffic?", "a": "$frac(dP|dt) = kP$", "w": ["$frac(dP|dt) = frac(k|P)$", "$frac(dP|dt) = k(K − P)$", "$P = kt$", "$frac(dP|dt) = kP^(2)$", "$frac(dP|dt) = k$", "$frac(dP|dt) = −kP$", "$frac(dP|dt) = k + P$"]}, {"q": "For the differential equation $x^(2)y'' + 3xy' + y = 0$, what is the value of $Q(x)$ when reduced to standard form?", "a": "$Q(x) = frac(1|x^(2))$", "w": ["$Q(x) = frac(3|x)$", "$Q(x) = x^(2)$", "$Q(x) = 1$", "$Q(x) = frac(1|x)$", "$Q(x) = frac(3|x^(2))$", "$Q(x) = 0$", "$Q(x) = frac(−1|x^(2))$"]}, {"q": "For the system of equations $x' = −2x + 5y$ and $y' = x + 2y$, evaluating the determinant $det(A − λI) = 0$ yields which distinct real eigenvalues?", "a": "$λ_(1) = 3, λ_(2) = −3$", "w": ["$λ_(1) = 2, λ_(2) = −2$", "$λ_(1) = 5, λ_(2) = −5$", "$λ_(1) = 3, λ_(2) = 3$", "$λ_(1) = 1, λ_(2) = −1$", "$λ_(1) = 3, λ_(2) = 0$", "$λ_(1) = 9, λ_(2) = −9$", "$λ_(1) = 4, λ_(2) = −4$"]}, {"q": "You are modeling network traffic through a router as a continuous fluid mixing problem, where $x(t)$ is the amount of buffered data in megabytes. If data packets arrive and depart concurrently, how should your algorithm define the rate of change of the buffer size?", "a": "Rate of data in − Rate of data out", "w": ["Rate of data in + Rate of data out", "Rate of data out − Rate of data in", "Rate of data in × Rate of data out", "Rate of data in only", "Rate of data in ÷ Rate of data out", "Rate of data out only", "The average of rate in and rate out"]}, {"q": "Given the differential equation $x^(2)y'' − 3xy' + 4y = 0$, what is the value of $P(x)$ when the equation is reduced to the standard form $y'' + P(x)y' + Q(x)y = 0$?", "a": "$P(x) = frac(−3|x)$", "w": ["$P(x) = frac(3|x)$", "$P(x) = −3x$", "$P(x) = frac(4|x^(2))$", "$P(x) = frac(−3|x^(2))$", "$P(x) = frac(4|x)$", "$P(x) = frac(−4|x^(2))$", "$P(x) = 3x$"]}, {"q": "To find the eigenvalues of a system $x' = Ax$, one must solve the characteristic equation. What is the mathematical form of this equation?", "a": "$det(A − λI) = 0$", "w": ["$det(A + λI) = 1$", "$A − λ = 0$", "$det(A) = λ$", "$det(A − λ) = λI$", "$det(A − λI) = I$", "$det(λI) = A$", "$A − λI = 1$"]}, {"q": "Before writing code for an algorithmic trading bot, you must model real-world stock market fluctuations. According to the standard mathematical modeling process, what is your most crucial first step before implementing analytical solutions in Python?", "a": "Defining the system variables with correct units and establishing reliable assumptions", "w": ["Writing the Python code and testing it", "Solving the equation analytically", "Validating the model against real market data", "Collecting as much market data as possible before deciding anything", "Choosing the programming language for the bot", "Interpreting the results for the trader", "Running simulations with the model"]}, {"q": "What is the correct auxiliary equation for the differential equation $y''' + 2y'' − y' − 2y = 0$?", "a": "$r^(3) + 2r^(2) − r − 2 = 0$", "w": ["$r^(3) − 2r^(2) − r + 2 = 0$", "$r^(3) + 2r^(2) + r + 2 = 0$", "$r^(2) + 2r − 1 = 0$", "$r^(3) + 2r^(2) − r + 2 = 0$", "$r^(3) − 2r^(2) + r − 2 = 0$", "$r^(3) + 2r^(2) − 2r − 1 = 0$", "$r^(4) + 2r^(3) − r^(2) − 2r = 0$"]}, {"q": "What does the superscript $T$ signify in the notation of the eigenvector $V_(1) = (V_(11), V_(21))^(T)$?", "a": "Transposition", "w": ["Transformation", "Time derivative", "Temperature", "Tangent", "Time", "Translation", "Trace"]}, {"q": "To optimize a server farm’s cooling efficiency, you develop a thermal management program based on Newton’s Law of Cooling. Your code calculates the rate at which a CPU cools down. This programmed rate of change must be mathematically proportional to what specific value?", "a": "The temperature difference between the CPU and the ambient environment", "w": ["The CPU temperature alone", "The ambient temperature alone", "The time elapsed since startup", "The square of the CPU temperature", "The cooling fan speed", "The ratio of CPU temperature to ambient temperature", "The sum of CPU and ambient temperatures"]}, {"q": "What is the general solution for the higher-order differential equation $y''' + 2y'' − 5y' − 10y = 0$ given that its roots are $r = −2$ and $r = ±sqrt(5)$?", "a": "$y(x) = C_(1)e^(−2x) + C_(2)e^(sqrt(5)x) + C_(3)e^(−sqrt(5)x)$", "w": ["$y(x) = C_(1)e^(2x) + C_(2)e^(sqrt(5)x) + C_(3)e^(−sqrt(5)x)$", "$y(x) = C_(1)e^(−2x) + C_(2)e^(5x) + C_(3)e^(−5x)$", "$y(x) = C_(1)e^(−2x) + C_(2)xe^(−2x) + C_(3)e^(sqrt(5)x)$", "$y(x) = C_(1)e^(−2x) + C_(2)e^(sqrt(5)x)$", "$y(x) = C_(1)e^(2x) + C_(2)e^(5x) + C_(3)e^(−5x)$", "$y(x) = C_(1)e^(−2x) + C_(2)e^(−sqrt(5)x) + C_(3)xe^(−sqrt(5)x)$", "$y(x) = C_(1)e^(−2x) · C_(2)e^(sqrt(5)x) · C_(3)e^(−sqrt(5)x)$"]}, {"q": "What does the matrix $A$ represent in the matrix-vector equation $x' = Ax + g$?", "a": "The coefficient matrix", "w": ["The vector of unknown functions", "The forcing vector", "The identity matrix", "The vector of constants", "The derivative vector", "The zero matrix", "The vector of eigenvalues"]}, {"q": "In developing a VR environment, your script needs to realistically animate a grandfather clock. Which physical phenomenon, modeled by a second-order differential equation derived from Newton’s second law, must you simulate to achieve this oscillatory motion?", "a": "The periodic motion of a pendulum", "w": ["Exponential decay of a radioactive sample", "Logistic population growth", "Newton’s Law of Cooling", "Free fall under gravity", "Population growth in a closed habitat", "Mixing of salt in a tank", "Charging of a capacitor"]}, {"q": "Express the variable $y$ in terms of $x$ and $x'$ given the first equation of the system: $x' = 6x − y$.", "a": "$y = 6x − x'$", "w": ["$y = x' − 6x$", "$y = 6x + x'$", "$y = x' + 6x$", "$y = 6x − 6x'$", "$y = frac(x'|6) − x$", "$y = x − 6x'$", "$y = −6x − x'$"]}, {"q": "When using synthetic division to find the roots of the auxiliary equation $r^(3) + 2r^(2) − 5r − 10 = 0$, what are the possible rational roots based on the Rational Root Theorem?", "a": "$±1, ±2, ±5, ±10$", "w": ["$±1, ±2, ±5$", "$±1, ±10$ only", "$±1, ±2, ±3, ±5$", "$±1, ±2, ±10$", "$±1, ±5, ±10$", "$±2, ±5, ±10$", "$±1, ±2, ±5, ±10, ±20$"]}, {"q": "You are writing hardware firmware for a microcontroller that monitors an LR series electrical circuit, modeled by the ODE $L frac(di|dt) + Ri = E(t)$. To correctly calibrate the sensor reading assigned to the variable $L$, what physical property of the circuit must you measure?", "a": "Inductance", "w": ["Resistance", "Voltage", "Current", "Capacitance", "Power", "Frequency", "Charge"]}, {"q": "When expressing a homogeneous system in the shorthand matrix-vector equation form $x' = Ax + g$, what does the vector $g$ represent?", "a": "The zero vector", "w": ["The identity matrix", "A constant non-zero vector", "The eigenvector", "The coefficient matrix", "The vector of unknown functions", "A vector of ones", "The initial condition vector"]}, {"q": "When using the method of reduction of order to find a second solution, which formula correctly represents the general equation $y(x)$ if one solution $y_(1)(x)$ is given?", "a": "$y(x) = y_(1)(x) ∫ frac(e^(−∫P(x)dx)|y_(1)^(2)(x)) dx$", "w": ["$y(x) = y_(1)(x) ∫ frac(e^(∫P(x)dx)|y_(1)^(2)(x)) dx$", "$y(x) = y_(1)(x) ∫ frac(e^(−∫P(x)dx)|y_(1)(x)) dx$", "$y(x) = ∫ frac(e^(−∫P(x)dx)|y_(1)^(2)(x)) dx$", "$y(x) = y_(1)(x) ∫ frac(e^(−∫Q(x)dx)|y_(1)^(2)(x)) dx$", "$y(x) = y_(1)(x) ∫ frac(e^(∫P(x)dx)|y_(1)(x)) dx$", "$y(x) = y_(1)(x) ∫ e^(−∫P(x)dx) dx$", "$y(x) = y_(1)(x) frac(e^(−∫P(x)dx)|y_(1)^(2)(x))$"]}, {"q": "For the eigenvalue $λ_(2) = −3$ in the system $x' = −2x + 5y$ and $y' = x + 2y$, what is the corresponding eigenvector $V_(2)$?", "a": "$(−5, 1)^(T)$", "w": ["$(5, 1)^(T)$", "$(1, 1)^(T)$", "$(1, −5)^(T)$", "$(−1, 5)^(T)$", "$(1, 5)^(T)$", "$(0, 1)^(T)$", "$(−5, −1)^(T)$"]}, {"q": "You are writing an algorithm to simulate the degradation of a digital signal over a faulty transmission line, akin to the radioactive decay model $frac(dN|dt) = −λN$. What does the negative sign in your function mathematically enforce regarding the signal strength $N$?", "a": "It guarantees the signal strength decreases continuously as time progresses.", "w": ["It guarantees the signal strength increases continuously.", "It makes the signal strength oscillate.", "It keeps the signal strength constant.", "It makes the signal strength grow exponentially.", "It forces the signal strength to reach zero instantly.", "It means the signal strength is independent of time.", "It makes the rate of change independent of the signal strength."]}, {"q": "In the method of reduction of order, what is the prerequisite to using the shortcut formula?", "a": "You must be given one solution to the differential equation, $y_(1)(x)$.", "w": ["The equation must be non-homogeneous", "The auxiliary equation must have repeated roots", "The equation must be first-order", "The equation must have constant coefficients", "The auxiliary equation must have complex roots", "The equation must be exact", "You must know the initial conditions"]}, {"q": "If the auxiliary equation of a derived higher-order differential equation factors to $(r − 5)(r − 5) = 0$, what is the multiplicity of the root $r = 5$?", "a": "2", "w": ["1", "0", "5", "3", "4", "10", "−5"]}, {"q": "Your cybersecurity team is simulating the spread of a localized computer worm in a closed corporate network using the logistic growth model $frac(dP|dt) = rP(1 − frac(P|K))$. If $P$ is the number of infected machines, what does the parameter $K$ represent in your simulation?", "a": "The total carrying capacity, or maximum number of vulnerable machines on the network", "w": ["The infection rate per machine", "The number of machines infected at the start", "The time until all machines are infected", "The rate of change of the infected population at the start", "The time at which half of the machines are infected", "The number of machines patched per hour", "The initial infection rate"]}, {"q": "Using the elimination method to solve the system $x' = 6x − y$ and $y' = x + 4y$, what is the resulting single second-order equation for the function $x(t)$?", "a": "$x'' − 10x' + 25x = 0$", "w": ["$x'' + 10x' + 25x = 0$", "$x'' − 10x' − 25x = 0$", "$x'' − 5x' + 25x = 0$", "$x'' + 10x' − 25x = 0$", "$x'' − 10x' + 5x = 0$", "$x'' − 6x' + 25x = 0$", "$x'' − 4x' + 25x = 0$"]}, {"q": "What is the derivative $x'(t)$ if the general solution for $x(t)$ is $(C_(1) + C_(2)t)e^(5t)$?", "a": "$x'(t) = (5C_(1) + C_(2) + 5C_(2)t)e^(5t)$", "w": ["$x'(t) = (5C_(1) + 5C_(2)t)e^(5t)$", "$x'(t) = (C_(1) + C_(2) + 5C_(2)t)e^(5t)$", "$x'(t) = 5(C_(1) + C_(2)t)e^(4t)$", "$x'(t) = (5C_(1) + C_(2))e^(5t)$", "$x'(t) = (C_(2) + 5C_(2)t)e^(5t)$", "$x'(t) = (5C_(1) + C_(2)t)e^(5t)$", "$x'(t) = (C_(1) + C_(2)t)e^(5t)$"]}, {"q": "What is the general form of a higher-order linear homogeneous differential equation?", "a": "$frac(d^(n)y|dx^(n)) + P_(1)(x) frac(d^(n−1)y|dx^(n−1)) + … + P_(n)(x)y = 0$", "w": ["$frac(d^(n)y|dx^(n)) + P_(1)(x) frac(d^(n−1)y|dx^(n−1)) + … + P_(n)(x)y = g(x)$", "$frac(d^(n)y|dx^(n)) · P_(1)(x) · … · P_(n)(x)y = 0$", "$y'' + P(x)y' + Q(x)y = g(x)$", "$y' + P(x)y = g(x)$", "$frac(d^(n)y|dx^(n)) + P_(1)(x) frac(d^(n−1)y|dx^(n−1)) + … + P_(n)(x)y = 1$", "$frac(d^(n)y|dx^(n)) = P_(1)(x) + … + P_(n)(x)$", "$P_(1)(x) frac(d^(n)y|dx^(n)) + … + P_(n)(x)y = g(x)$"]}, {"q": "As a UI/UX developer, you want to script a realistic ‘bounce’ effect for a digital button using a mechanical spring-mass-damper mechanic. To accurately build the numerical solver for this animation, what type of mathematical model are you implementing?", "a": "A second-order linear differential equation", "w": ["A first-order separable equation", "A logistic growth equation", "A first-order exponential decay model", "A first-order linear equation", "A system with no damping term", "A separable equation in position only", "A Bernoulli equation"]}, {"q": "For the system $x' = −2x + 5y$ and $y' = x + 2y$, what is the eigenvector $V_(1)$ corresponding to the eigenvalue $λ_(1) = 3$?", "a": "$(1, 1)^(T)$", "w": ["$(−5, 1)^(T)$", "$(1, −1)^(T)$", "$(5, 1)^(T)$", "$(1, 5)^(T)$", "$(−1, 1)^(T)$", "$(5, −1)^(T)$", "$(0, 1)^(T)$"]}, {"q": "Under what specific condition is a system of $n$ linear first-order differential equations classified as homogeneous?", "a": "Every term $g_(i)$ is constant zero.", "w": ["Every term $g_(i)$ is constant and non-zero", "Every term $g_(i)$ depends on $t$", "The matrix $A$ is the zero matrix", "The matrix $A$ has all constant entries", "Every term $g_(i)$ equals 1", "The determinant of $A$ is zero", "The vector $x$ is the zero vector"]}, {"q": "Which vector is NOT a component of the expanded standard matrix form of an $n × n$ system of linear equations?", "a": "$P(x)$", "w": ["$x$ (vector of unknowns)", "$A$ (coefficient matrix)", "$g$ (forcing vector)", "$x'$ (vector of derivatives)", "$g_(1)(t)$ (an entry of the forcing vector)", "$a_(11)$ (an entry of the coefficient matrix)", "$x_(1)(t)$ (an entry of the unknown vector)"]}, {"q": "In solving a differential equation using reduction of order, substituting $C_(1) = 0$ and $C_(2) = 1$ into the integrated function $y(x) = C_(2)x^(2)ln(x) + C_(1)x^(2)$ yields which second solution $y_(2)(x)$?", "a": "$y_(2)(x) = x^(2)ln(x)$", "w": ["$y_(2)(x) = x^(2)$", "$y_(2)(x) = ln(x)$", "$y_(2)(x) = x^(2) + ln(x)$", "$y_(2)(x) = x^(2)ln(x) + 1$", "$y_(2)(x) = x ln(x)$", "$y_(2)(x) = frac(ln(x)|x^(2))$", "$y_(2)(x) = x^(2)e^(x)$"]}, {"q": "You are programming a physics engine for a 3D racing game. To update a vehicle’s speed based on the simulated engine thrust applied over time, you must implement a function that relates acceleration to velocity. Which differential equation correctly models this mechanic?", "a": "$a = frac(dv|dt)$", "w": ["$a = frac(dx|dt)$", "$v = frac(da|dt)$", "$a = v·t$", "$a = frac(d^(2)v|dt^(2))$", "$v = a·frac(dx|dt)$", "$a = frac(dt|dv)$", "$v = frac(da|dx)$"]}, {"q": "To solve the higher-order differential equation $y''' + 2y'' − y' − 2y = 0$, you must first find the roots of its auxiliary equation. What are these rational roots?", "a": "$r = 1, −1, −2$", "w": ["$r = 1, 1, −2$", "$r = −1, 2, −2$", "$r = 1, 2, −1$", "$r = 1, 2, 2$", "$r = −1, −1, 2$", "$r = 1, −2, −2$", "$r = 2, −2, 1$"]}, {"q": "If the coordinates of an eigenvector yield the system $−5V_(11) + 5V_(21) = 0$ and $V_(11) − V_(21) = 0$, what is the relationship between the two components?", "a": "$V_(11) = V_(21)$", "w": ["$V_(11) = −V_(21)$", "$V_(11) = 5V_(21)$", "$V_(11) = 0$", "$V_(11) = −5V_(21)$", "$V_(11) = frac(V_(21)|5)$", "$V_(21) = 0$", "$V_(11) + V_(21) = 5$"]}, {"q": "What naive method solves a linear system of ODEs with constant coefficients by changing it into a single higher-order equation?", "a": "Elimination Method", "w": ["Laplace Transform", "Variation of Parameters", "Separation of Variables", "Matrix Exponential Method", "Undetermined Coefficients", "Integrating Factor Method", "Power Series Method"]}];
 var R={a:[0,10],b:[10,20],c:[20,35],all:[0,35]},cur="all",ver=[],sel={},key=false,showKey=false,pm=false,mathOn=true,L="ABCD";
@@ -344,17 +352,17 @@ document.getElementById("fz").onclick=function(){
 };
 var STEPS=[
  {h:"Welcome",x:"CSAM 211 practice exam to mga par, basahin nyo nalang tutorial kung pano to, check nyo nalang kung may error (Final review na'to so expected na nareview nyo na Yung nasa practice exam sa Leon's).\n\nSana makatulonggg, papass tayong lahattt"},
- {t:"#papers .qq:nth-child(2)",pm:false,h:"Answer a question",x:"Tap or click a letter (A to D) to circle your answer. Tap it again to remove it, or tap another letter to change it."},
- {h:"Full screen and zoom",x:"On supported browsers, tapping anywhere turns on full screen. Use your back gesture or the Esc key to leave. On a phone, pinch with two fingers to zoom."},
- {t:"#pmb",pm:false,h:"Yellow pad",x:"Prefer to write your answers on a separate sheet? This button turns the yellow pad on and off."},
- {t:"#pad",pm:true,h:"Write on the pad",x:"Type A, B, C or D beside each number. It moves to the next line for you. Scroll the pad to reach all 35."},
- {t:"#tab",pm:true,h:"Slide the pad",x:"Use this yellow tab to slide the pad away so you can read, then slide it back."},
- {t:"#mt",h:"Math display",x:"Math: On shows equations in textbook style. Turn it off to see them as plain text."},
- {t:"#fz",h:"Text size",x:"Txt with an up arrow makes the questions and choices bigger. Txt with a down arrow brings them back to normal. Your answers stay."},
- {t:"#nv",h:"New",x:"Makes a new version: it shuffles the questions and choices, and picks new wrong choices. This clears your answers."},
- {t:"#ak",h:"Check answers",x:"See your score, with a check or X on each question. Once all 35 are answered, this button pulses with a blue outline."},
- {t:"#ak",h:"Answer again",x:"After checking, this same button says Answer again. Tap it to clear your answers and retry. Answers are locked until then, and the button lights up if you try."},
- {t:"#help",h:"Need a refresher?",x:"Tap ? any time to replay this tour. You're ready. Good luck!"}
+ {t:"#papers .qq:nth-child(2)",d:"answer",pm:false,h:"Answer a question",x:"Tap or click a letter (A to D) to circle your answer. Tap it again to remove it, or tap another letter to change it."},
+ {h:"Full screen and zoom",d:"zoom",x:"On supported browsers, tapping anywhere turns on full screen. Use your back gesture or the Esc key to leave. On a phone, pinch with two fingers to zoom."},
+ {t:"#pmb",pm:false,h:"Yellow pad",d:"padBtn",x:"Prefer to write your answers on a separate sheet? This button turns the yellow pad on and off."},
+ {t:"#pad",pm:true,h:"Write on the pad",d:"write",x:"Type A, B, C or D beside each number. It moves to the next line for you. Scroll the pad to reach all 35."},
+ {t:"#tab",pm:true,h:"Slide the pad",d:"slide",x:"Use this yellow tab to slide the pad away so you can read, then slide it back."},
+ {t:"#mt",h:"Math display",d:"math",x:"Math: On shows equations in textbook style. Turn it off to see them as plain text."},
+ {t:"#fz",h:"Text size",d:"txt",x:"Txt with an up arrow makes the questions and choices bigger. Txt with a down arrow brings them back to normal. Your answers stay."},
+ {t:"#nv",h:"New",d:"fresh",x:"Makes a new version: it shuffles the questions and choices, and picks new wrong choices. This clears your answers."},
+ {t:"#ak",h:"Check answers",d:"check",x:"See your score, with a check or X on each question. Once all 35 are answered, this button pulses with a blue outline."},
+ {t:"#ak",h:"Answer again",d:"again",x:"After checking, this same button says Answer again. Tap it to clear your answers and retry. Answers are locked until then, and the button lights up if you try."},
+ {t:"#help",h:"Need a refresher?",d:"help",x:"Tap ? any time to replay this tour. You're ready. Good luck!"}
 ];
 var ti=-1,saved=null,tour=document.getElementById("tour"),spot=document.getElementById("spot"),card=document.getElementById("card");
 function $(i){return document.getElementById(i);}
@@ -367,17 +375,119 @@ function place(){
   card.style.cssText="";
   if(STEPS[ti].t==="#pad"){card.style.left="12px";card.style.transform="none";card.style.width=Math.min(640,pad.getBoundingClientRect().left-24)+"px";if(document.documentElement.clientWidth<700)card.style.width=Math.min(360,pad.getBoundingClientRect().left-24)+"px";}
   var st=STEPS[ti],el=st.t&&document.querySelector(st.t),W=document.documentElement.clientWidth,H=window.innerHeight,c=card.style;
-  if(!el){spot.style.cssText="left:50%;top:50%;width:0;height:0;border:0";c.top=Math.max(12,(H-card.offsetHeight)/2)+"px";return;}
+  spot.classList.toggle("soft",!!st.d&&st.d!=="answer");
+  if(!el){spot.style.cssText="left:50%;top:50%;width:0;height:0;border:0";c.top=(st.d?Math.max(12,H-card.offsetHeight-12):Math.max(12,(H-card.offsetHeight)/2))+"px";return;}
   var r=el.getBoundingClientRect(),g=5;
   var x=Math.max(2,r.left-g),y=Math.max(2,r.top-g),w=Math.min(W-2,r.right+g)-x,h=Math.min(H-2,r.bottom+g)-y;
   spot.style.cssText="left:"+x+"px;top:"+y+"px;width:"+w+"px;height:"+h+"px";
   var ch=card.offsetHeight,top;
-  if(y+h+12+ch<=H-12)top=y+h+12;else if(y-12-ch>=12)top=y-12-ch;else top=H-ch-12;
+  if(st.d&&st.d!=="answer")top=H-ch-12;else if(y+h+12+ch<=H-12)top=y+h+12;else if(y-12-ch>=12)top=y-12-ch;else top=H-ch-12;
   c.top=Math.max(12,top)+"px";
-  if(st.t==="#pad"){c.top=Math.max(12,(H-card.offsetHeight)/2)+"px";}
+  if(st.t==="#pad"){c.top=Math.max(12,H-card.offsetHeight-12)+"px";}
+}
+var run=0,snap=null,H$=document.getElementById("hand"),rip=document.getElementById("rip");
+function copy(o){var r={},k;for(k in o)r[k]=o[k];return r;}
+function takeSnap(){return {sel:copy(sel),off:copy(off),ver:ver,ord:ord,key:key,mathOn:mathOn,big:big};}
+function putSnap(s){sel=copy(s.sel);off=copy(s.off);ver=s.ver;ord=s.ord;key=s.key;mathOn=s.mathOn;big=s.big;redraw();}
+function redraw(){textSize();tabs();render();place();}
+function blank(){sel={};off={};key=false;redraw();}
+function stopDemo(){
+  run++;H$.style.opacity=0;rip.className="";P.style.transform="";pad.style.transition="";
+  clearTimeout(nt);$("ak").classList.remove("nudge");
+  if(snap){var s=snap;snap=null;putSnap(s);}
+}
+function wait(ms,id){return new Promise(function(ok){setTimeout(function(){if(id===run)ok();},ms);});}
+function point(el,dx){
+  if(!el)return;
+  var r=el.getBoundingClientRect(),x=r.left+r.width*(dx||.5),y=r.top+r.height*.55;
+  H$.style.left=x+"px";H$.style.top=y+"px";H$.style.opacity=1;rip.style.left=x+"px";rip.style.top=y+"px";
+}
+async function tap(q,id,dx){
+  var el=typeof q==="string"?document.querySelector(q):q;
+  point(el,dx);await wait(750,id);
+  H$.classList.add("down");rip.className="";void rip.offsetWidth;rip.className="go";
+  await wait(220,id);H$.classList.remove("down");
+}
+function opt(i){var n=ord[0];return P.querySelector('.op[data-q="'+n+'"][data-i="'+i+'"]');}
+function pick(i){
+  var n=ord[0];if(i===null){delete sel[n];off[n]=1;}else{sel[n]=i;delete off[n];}
+  redraw();
+  var c=i===null?null:opt(i).querySelector(".L path");
+  if(c){c.setAttribute("pathLength","1");c.style.vectorEffect="none";c.style.strokeWidth="6.5";c.style.strokeDasharray="1";
+    c.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:550,easing:"ease-out"});}
+}
+function sample(){
+  blank();
+  for(var p=0;p<3;p++){var n=ord[p],a=ver[n].indexOf(D[n].a);sel[n]=p===1?(a+1)%4:a;}
+  redraw();
+}
+var DEMO={
+  answer:async function(id){
+    blank();await wait(500,id);
+    await tap(opt(0).querySelector(".L"),id);pick(0);point(opt(0).querySelector(".L"));await wait(1400,id);
+    await tap(opt(2).querySelector(".L"),id);pick(2);await wait(1400,id);
+    await tap(opt(2).querySelector(".L"),id);pick(null);await wait(900,id);
+  },
+  zoom:async function(id){
+    await tap(P.querySelector(".page"),id);await wait(500,id);
+    H$.style.opacity=1;P.style.transformOrigin="30% 15%";P.style.transition="transform .9s ease";P.style.transform="scale(1.35)";
+    H$.style.left=(parseFloat(H$.style.left)+90)+"px";H$.style.top=(parseFloat(H$.style.top)+90)+"px";
+    await wait(1600,id);P.style.transform="";H$.style.left=(parseFloat(H$.style.left)-90)+"px";H$.style.top=(parseFloat(H$.style.top)-90)+"px";
+    await wait(1400,id);P.style.transition="";
+  },
+  padBtn:async function(id){
+    await wait(400,id);await tap("#pmb",id);setPm(true);place();await wait(1700,id);
+    await tap("#pmb",id);setPm(false);place();await wait(1000,id);
+  },
+  write:async function(id){
+    blank();await wait(400,id);
+    var keys=[0,2,1];
+    for(var p=0;p<3;p++){
+      var q='#rows input[data-p="'+p+'"]';await tap(q,id);
+      sel[ord[p]]=keys[p];redraw();point(document.querySelector(q));await wait(600,id);
+    }
+    await wait(1400,id);
+  },
+  slide:async function(id){
+    pad.style.transition="transform .45s ease";
+    await wait(400,id);await tap("#tab",id);pad.classList.add("shut");$("tab").textContent="‹";
+    await wait(600,id);place();point($("tab"));await wait(1100,id);
+    await tap("#tab",id);pad.classList.remove("shut");$("tab").textContent="›";
+    await wait(600,id);place();point($("tab"));await wait(900,id);
+  },
+  math:async function(id){
+    var m=mathOn;await wait(400,id);await tap("#mt",id);mathOn=!m;redraw();await wait(1800,id);
+    await tap("#mt",id);mathOn=m;redraw();await wait(1200,id);
+  },
+  txt:async function(id){
+    var b=big;await wait(400,id);await tap("#fz",id);big=!b;redraw();await wait(1800,id);
+    await tap("#fz",id);big=b;redraw();await wait(1200,id);
+  },
+  fresh:async function(id){
+    sample();await wait(900,id);await tap("#nv",id);newVer(1);redraw();await wait(2200,id);
+  },
+  check:async function(id){
+    sample();await wait(900,id);await tap("#ak",id);key=true;redraw();await wait(2800,id);
+  },
+  again:async function(id){
+    sample();key=true;redraw();await wait(700,id);
+    await tap(opt(3).querySelector(".L"),id);nudge();await wait(1800,id);
+    await tap("#ak",id);sel={};off={};key=false;redraw();await wait(1500,id);
+  },
+  help:async function(id){await wait(300,id);await tap("#help",id);await wait(1300,id);}
+};
+async function startDemo(name){
+  if(!name)return;
+  snap=takeSnap();var s=snap,id=run,want=pm;
+  for(;;){
+    await DEMO[name](id);
+    if(id!==run)return;
+    H$.style.opacity=0;putSnap(s);if(pm!==want)setPm(want);
+    await wait(500,id);
+  }
 }
 function show(i){
-  ti=i;var st=STEPS[i];
+  stopDemo();ti=i;var st=STEPS[i];
   var want=st.pm===undefined?saved.pm:st.pm;if(pm!==want)setPm(want);
   if(want){pad.classList.remove("shut");$("tab").textContent="›";}
   $("tc").textContent="Step "+(i+1)+" of "+STEPS.length;$("th").textContent=st.h;$("tx").textContent=st.x;card.classList.toggle("hi",i===0);
@@ -387,7 +497,7 @@ function show(i){
     $("tx").insertAdjacentHTML("beforeend",' <svg class="spk"'+A+'><path d="M12 3l2.200 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/></svg>');
   }
   $("tback").style.visibility=i?"visible":"hidden";$("tnext").textContent=i===STEPS.length-1?"Done":"Next";
-  window.scrollTo(0,0);place();
+  window.scrollTo(0,0);place();startDemo(st.d);
 }
 function startTour(){
   if(ti>=0)return;
@@ -396,12 +506,12 @@ function startTour(){
 }
 function endTour(){
   if(ti<0)return;
-  ti=-1;tour.classList.remove("show");
+  stopDemo();ti=-1;tour.classList.remove("show");
   if(pm!==saved.pm)setPm(saved.pm);
   if(saved.pm){pad.classList.toggle("shut",saved.shut);document.body.classList.toggle("padshut",saved.shut);$("tab").textContent=saved.shut?"‹":"›";}
   window.scrollTo(0,saved.y);
   setTimeout(function(){document.body.classList.remove("touring");},50);
-  try{localStorage.setItem("tourDone","1");}catch(e){}
+  try{localStorage.setItem("tourDone2","1");}catch(e){}
 }
 $("help").onclick=startTour;
 $("tnext").onclick=function(){if(ti===STEPS.length-1)endTour();else show(ti+1);};
@@ -416,6 +526,6 @@ document.addEventListener("fullscreenchange",replace);
 document.addEventListener("webkitfullscreenchange",replace);
 if(Math.min(screen.width,screen.height)<600)document.documentElement.classList.add("ph");
 textSize();newVer();tabs();render();
-var seen=false;try{seen=localStorage.getItem("tourDone")==="1";}catch(e){}
+var seen=false;try{seen=localStorage.getItem("tourDone2")==="1";}catch(e){}
 if(!seen)(document.fonts?document.fonts.ready:Promise.resolve()).then(startTour);
 </script></body></html>
