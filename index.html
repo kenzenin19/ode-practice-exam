@@ -1,9 +1,119 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=820, user-scalable=yes, maximum-scale=5, viewport-fit=cover">
-<title>CSAM 211 Test Paper</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" id="vp">
+<script>if(/^#(ode|tf)$/.test(location.hash))document.getElementById("vp").setAttribute("content","width=820, user-scalable=yes, maximum-scale=5, viewport-fit=cover");</script>
+<title>CSAM Final Exam Reviewer</title>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
-<style>
+</head><body>
+<div id="app"></div>
+<script type="text/x-tpl" id="c-home">
+:root{--bd:#d9d9d9;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bd:#2b2b2b}}
+:root[data-theme="dark"]{--bd:#2b2b2b}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bd);font:16px system-ui,sans-serif}
+#hw{width:100%;max-width:940px;margin:0 auto;padding:clamp(6px,2vw,24px)}
+.paper{background:#fff;color:#111;box-shadow:0 1px 6px #0004;padding:clamp(16px,4vw,48px) clamp(14px,4.5vw,56px) clamp(18px,4vw,44px);font:clamp(15px,1.1vw + 11px,18px)/1.4 "Times New Roman",Times,Georgia,serif}
+.paper h1{font-size:clamp(20px,4.4vw,32px);line-height:1.15;margin:0;text-align:center}
+.sub{text-align:center;font-size:clamp(13px,2.4vw,16px);margin:6px 0 14px}
+.ins{border:1px solid #111;padding:7px 10px;font-size:clamp(13px,2.3vw,16px);margin-bottom:clamp(14px,3vw,22px)}
+.qt{display:flex;gap:8px;margin-bottom:12px;font-size:clamp(16px,3vw,22px)}.qt b{min-width:1.6em}
+.grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:600px){.grid{grid-template-columns:1fr 1fr;gap:18px}}
+.box{display:flex;flex-direction:column;border:1.5px solid #111;border-radius:3px;padding:clamp(12px,2.6vw,20px);cursor:pointer;background:#fff;-webkit-tap-highlight-color:transparent;transition:background .15s,transform .1s,box-shadow .15s;outline:none}
+.box:active{transform:scale(.985);background:#f2f2f2}
+@media (hover:hover){.box:hover{background:#fafafa;box-shadow:4px 4px 0 #111}}
+.box:focus-visible{outline:3px solid #1d6fe8;outline-offset:3px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.L{flex:0 0 auto;position:relative;width:36px;height:36px;border:2px solid transparent;border-radius:50%;text-align:center;line-height:32px;font-weight:bold;font-size:19px}
+@media (hover:hover){.box:hover .L{border-color:#bbb}}
+.L svg{position:absolute;left:-6px;top:-6px;width:48px;height:48px;overflow:visible;pointer-events:none}
+.L path{fill:none;stroke:#111;stroke-width:2px;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.tag{font:600 clamp(11px,2.2vw,13px) system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:#555}
+.box h2{font-size:clamp(19px,3.4vw,25px);margin:0 0 4px;line-height:1.2}
+.det{font-size:clamp(13px,2.4vw,16px);color:#444}
+.res{margin-top:14px;padding-top:12px;border-top:1px dashed #888;display:flex;align-items:center;gap:14px;min-height:84px}
+.st{position:relative;flex:none;width:96px;height:66px;text-align:center;font:700 46px/66px Caveat,"Segoe Print","Bradley Hand",cursive;color:#ee625b;transform:rotate(-3deg);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.st svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.st path{fill:none;stroke:#ee625b;stroke-width:3px;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.st b{position:relative}
+.meta{font-size:clamp(14px,2.5vw,16px);line-height:1.35;color:#111;min-width:0}
+.meta small{display:block;color:#555;font-size:.9em}
+.none{color:#666;font-style:italic;font-size:clamp(13px,2.4vw,15px)}
+.act{margin-top:auto;padding:13px 16px;text-align:center;font:700 clamp(16px,2.8vw,18px)/1.2 system-ui,sans-serif;color:#fff;background:#1d6fe8;border-radius:6px;box-shadow:0 2px 0 #0b3f94;transition:background .15s}
+.res{margin-bottom:14px}
+@media (hover:hover){.box:hover .act{background:#0b3f94}}
+.box:active .act{background:#0b3f94}
+@media (max-width:380px){.st{width:80px;height:58px;font-size:38px;line-height:58px}.res{gap:10px}}
+</script>
+<script type="text/x-tpl" id="b-home"><div id="hw"><div class="paper">
+<h1>CSAM — Final Examination Reviewer</h1>
+<div class="sub">Choose a subject to review<br>For practice purposes only. This is not the actual exam.</div>
+<div class="ins"><b>Instructions:</b> Tap a subject box to start. Your score is saved each time you tap <b>Check answers</b>. Use the Home button in the toolbar to come back here.</div>
+<div class="qt"><b>1.</b><span>Which subject do you want to review?</span></div>
+<div class="grid">
+<div class="box" data-k="ode" role="button" tabindex="0" aria-label="Ordinary Differential Equations reviewer">
+<div class="top"><span class="L">A</span><span class="tag">CSAM 211</span></div>
+<h2>Ordinary Differential Equations</h2>
+<div class="det">35 questions · multiple choice</div>
+<div class="res" id="r-ode"></div>
+<div class="act" id="a-ode">Start ›</div>
+</div>
+<div class="box" data-k="tf" role="button" tabindex="0" aria-label="Discrete Structure 2 reviewer">
+<div class="top"><span class="L">B</span><span class="tag">CSAM</span></div>
+<h2>Discrete Structure 2</h2>
+<div class="det">50 questions · true or false</div>
+<div class="res" id="r-tf"></div>
+<div class="act" id="a-tf">Start ›</div>
+</div>
+</div>
+</div></div></script>
+<script type="text/x-tpl" id="j-home">
+function rnd(a,b){return a+Math.random()*(b-a);}
+function circlePath(){
+  var n=10,gap=rnd(-.08,-.02),a0=rnd(0,6.283),dr=Math.random()<.5?1:-1,span=6.283*(1-gap),rx=rnd(44,49),ry=rnd(44,49),dft=rnd(-.07,.07),P=[],i;
+  for(i=0;i<=n;i++){var a=a0+dr*span*i/n,r=rnd(.92,1.06)*(1+dft*i/n);P.push([Math.max(2,Math.min(98,50+rx*r*Math.cos(a))),Math.max(2,Math.min(98,50+ry*r*Math.sin(a)))]);}
+  var d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);
+  for(i=0;i<n;i++){var q0=P[Math.max(i-1,0)],q1=P[i],q2=P[i+1],q3=P[Math.min(i+2,n)];
+    d+=' C'+(q1[0]+(q2[0]-q0[0])/6).toFixed(1)+' '+(q1[1]+(q2[1]-q0[1])/6).toFixed(1)+' '+(q2[0]-(q3[0]-q1[0])/6).toFixed(1)+' '+(q2[1]-(q3[1]-q1[1])/6).toFixed(1)+' '+q2[0].toFixed(1)+' '+q2[1].toFixed(1);}
+  return d;
+}
+var KEY="csamScores",S={},hw=document.getElementById("hw"),busy=false;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){S={};}}
+function paint(){
+  load();var any=false;
+  ["ode","tf"].forEach(function(id){
+    var r=S[id],el=document.getElementById("r-"+id),ac=document.getElementById("a-"+id);
+    if(r&&+r.n>0&&isFinite(+r.last)){
+      any=true;
+      var d="",dt=new Date(+r.d);if(!isNaN(dt))d=dt.toLocaleDateString(undefined,{month:"short",day:"numeric"});
+      var n=Math.round(+r.n);
+      el.innerHTML='<div class="st"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="'+circlePath()+'"/></svg><b>'+Math.round(+r.last)+'%</b></div>'+
+        '<div class="meta"><b>'+Math.round(+r.s)+' / '+Math.round(+r.t)+' correct</b><small>Best '+Math.round(+r.best)+'% \u00b7 '+n+(n>1?' attempts':' attempt')+'</small>'+(d?'<small>Last taken '+d+'</small>':'')+'</div>';
+      ac.textContent="Review again \u203a";
+    }else{
+      el.innerHTML='<div class="none">Not taken yet. Tap Check answers inside to record a score.</div>';
+      ac.textContent="Start \u203a";
+    }
+  });
+}
+function open(o){
+  if(busy)return;busy=true;
+  var l=o.querySelector(".L");
+  l.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="transform:rotate('+rnd(-25,25)+'deg) scale('+rnd(.95,1.2)+','+rnd(.95,1.15)+')"><path d="'+circlePath()+'"/></svg>');
+  var c=l.querySelector("path");c.setAttribute("pathLength","1");c.style.vectorEffect="none";c.style.strokeWidth="6.5";c.style.strokeDasharray="1";
+  try{c.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:450,easing:"ease-out"});}catch(e){}
+  setTimeout(function(){window.__launch(o.dataset.k);},650);
+}
+hw.addEventListener("click",function(e){var o=e.target.closest(".box");if(o)open(o);});
+hw.addEventListener("keydown",function(e){var o=e.target.closest&&e.target.closest(".box");if(o&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(o);}});
+window.addEventListener("pageshow",function(){busy=false;paint();});
+paint();
+</script>
+<script type="text/x-tpl" id="c-ode">#tb #home{display:inline-flex;align-items:center;justify-content:center;padding:7px 11px}
+#tb #home svg{display:block}
+
 :root{--bd:#d9d9d9;--tb:#fff;--fg:#1a1a1a;--bt:#1a1a1a;--bf:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bd:#2b2b2b;--tb:#1e1e1e;--fg:#eee;--bt:#eee;--bf:#161616}}
 :root[data-theme="dark"]{--bd:#2b2b2b;--tb:#1e1e1e;--fg:#eee;--bt:#eee;--bf:#161616}
@@ -129,14 +239,15 @@ body{background:#fff}#tb{display:none}#pad{display:none!important}
 .page{margin:0;box-shadow:none;break-after:page}
 .op:hover .L{border-color:transparent}.op.on:hover .L{border-color:#111}
 }
-</style></head><body>
-<div id="tb">
-<button id="nv">↻ Shuffle</button><button id="pmb">Yellow pad</button><button id="mt">Math: On</button><button id="hd">Hard</button><button id="fz" aria-label="Make text bigger">Txt<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="help" aria-label="Show tutorial" title="Show tutorial">?</button><button id="ak">Check answers</button>
+</script>
+<script type="text/x-tpl" id="b-ode"><div id="tb">
+<button id="home" aria-label="Back to home" title="Home"><svg viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8H2M5 4.5L1.5 8 5 11.5"/><path d="M16 8l8-6.5L32 8M18.5 7v7h4v-4.5h3V14h4V7"/></svg></button><button id="nv">↻ Shuffle</button><button id="pmb">Yellow pad</button><button id="mt">Math: On</button><button id="hd">Hard</button><button id="fz" aria-label="Make text bigger">Txt<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="help" aria-label="Show tutorial" title="Show tutorial">?</button><button id="ak">Check answers</button>
 </div>
 <div id="papers"></div>
 <aside id="pad" class="shut"><button id="tab" aria-label="Slide pad in or out">›</button><div class="ph">Answers</div><div id="rows"></div></aside>
 <div id="tour" role="dialog" aria-modal="true" aria-labelledby="th"><div id="spot"></div><div id="rip"></div><svg id="hand" viewBox="0 0 48 56" aria-hidden="true"><path d="M13 5c0-5 8-5 8 0v18c1-3 7-3 7 1c1-3 7-2 7 2c1-2.500 7-2 7 2v10c0 10-6 16-15 16h-3c-6 0-9-3-13-9L5 35c-3-5 2-9 6-5l2 3z" fill="#fff" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/><path d="M21 23v9M28 25v7M35 27v6" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/></svg><div id="card"><small id="tc"></small><h2 id="th"></h2><p id="tx"></p><div class="tn"><button id="tskip">Skip</button><button id="tback">Back</button><button id="tnext">Next</button></div></div></div>
-<script>
+</script>
+<script type="text/x-tpl" id="j-ode">
 var D=[{"q": "You are tracking the scalability of a newly launched decentralized network. The number of active nodes $P$ is increasing at a rate directly proportional to the current node count. Which differential equation should your load-balancer use to predict future network traffic?", "a": "$frac(dP|dt) = kP$", "w": ["$frac(dP|dt) = frac(k|P)$", "$frac(dP|dt) = k(K − P)$", "$P = kt$", "$frac(dP|dt) = kP^(2)$", "$frac(dP|dt) = k$", "$frac(dP|dt) = −kP$", "$frac(dP|dt) = k + P$"], "h": ["$frac(dt|dP) = kP$", "$frac(dP|dt) = −kP$", "$frac(dk|dt) = kP$", "$frac(dP|dt) = kt$", "$frac(dP|dt) = tP$"]}, {"q": "For the differential equation $x^(2)y'' + 3xy' + y = 0$, what is the value of $Q(x)$ when reduced to standard form?", "a": "$Q(x) = frac(1|x^(2))$", "w": ["$Q(x) = frac(3|x)$", "$Q(x) = x^(2)$", "$Q(x) = 1$", "$Q(x) = frac(1|x)$", "$Q(x) = frac(3|x^(2))$", "$Q(x) = 0$", "$Q(x) = frac(−1|x^(2))$"], "h": ["$Q(x) = frac(−1|x^(2))$", "$Q(x) = frac(x^(2)|1)$", "$Q(x) = frac(3|x^(2))$", "$Q(x) = frac(1|x^(3))$", "$Q(x) = frac(1|x^(−2))$"]}, {"q": "For the system of equations $x' = −2x + 5y$ and $y' = x + 2y$, evaluating the determinant $det(A − λI) = 0$ yields which distinct real eigenvalues?", "a": "$λ_(1) = 3, λ_(2) = −3$", "w": ["$λ_(1) = 2, λ_(2) = −2$", "$λ_(1) = 5, λ_(2) = −5$", "$λ_(1) = 3, λ_(2) = 3$", "$λ_(1) = 1, λ_(2) = −1$", "$λ_(1) = 3, λ_(2) = 0$", "$λ_(1) = 9, λ_(2) = −9$", "$λ_(1) = 4, λ_(2) = −4$"], "h": ["$λ_(1) = 3, λ_(2) = 3$", "$λ_(1) = −3, λ_(2) = −3$", "$λ_(1) = 3, λ_(2) = −2$", "$λ_(1) = 5, λ_(2) = −3$", "$λ_(1) = 2, λ_(2) = −3$"]}, {"q": "You are modeling network traffic through a router as a continuous fluid mixing problem, where $x(t)$ is the amount of buffered data in megabytes. If data packets arrive and depart concurrently, how should your algorithm define the rate of change of the buffer size?", "a": "Rate of data in − Rate of data out", "w": ["Rate of data in + Rate of data out", "Rate of data out − Rate of data in", "Rate of data in × Rate of data out", "Rate of data in only", "Rate of data in ÷ Rate of data out", "Rate of data out only", "The average of rate in and rate out"], "h": ["Rate of data out − Rate of data in", "Rate of data in + Rate of data out", "Total data in − Total data out", "Rate of data in − Total data out", "Total data in − Rate of data out"]}, {"q": "Given the differential equation $x^(2)y'' − 3xy' + 4y = 0$, what is the value of $P(x)$ when the equation is reduced to the standard form $y'' + P(x)y' + Q(x)y = 0$?", "a": "$P(x) = frac(−3|x)$", "w": ["$P(x) = frac(3|x)$", "$P(x) = −3x$", "$P(x) = frac(4|x^(2))$", "$P(x) = frac(−3|x^(2))$", "$P(x) = frac(4|x)$", "$P(x) = frac(−4|x^(2))$", "$P(x) = 3x$"], "h": ["$P(x) = frac(3|x)$", "$P(x) = frac(x|−3)$", "$P(x) = frac(−4|x)$", "$P(x) = frac(−3|x^(2))$", "$P(x) = frac(−1|x)$"]}, {"q": "To find the eigenvalues of a system $x' = Ax$, one must solve the characteristic equation. What is the mathematical form of this equation?", "a": "$det(A − λI) = 0$", "w": ["$det(A + λI) = 1$", "$A − λ = 0$", "$det(A) = λ$", "$det(A − λ) = λI$", "$det(A − λI) = I$", "$det(λI) = A$", "$A − λI = 1$"], "h": ["$det(A + λI) = 0$", "$det(A − λI) = 1$", "$det(A − λI) = λ$", "$det(A − λI) ≠ 0$", "$det(λA − I) = 0$"]}, {"q": "Before writing code for an algorithmic trading bot, you must model real-world stock market fluctuations. According to the standard mathematical modeling process, what is your most crucial first step before implementing analytical solutions in Python?", "a": "Defining the system variables with correct units and establishing reliable assumptions", "w": ["Writing the Python code and testing it", "Solving the equation analytically", "Validating the model against real market data", "Collecting as much market data as possible before deciding anything", "Choosing the programming language for the bot", "Interpreting the results for the trader", "Running simulations with the model"], "h": ["Validating the system variables with correct units and establishing reliable assumptions", "Defining the system variables with correct units and verifying reliable assumptions", "Defining the system variables with correct units and establishing reliable predictions", "Defining the system variables with correct values and establishing reliable assumptions", "Defining the system variables with incorrect units and establishing reliable assumptions"]}, {"q": "What is the correct auxiliary equation for the differential equation $y''' + 2y'' − y' − 2y = 0$?", "a": "$r^(3) + 2r^(2) − r − 2 = 0$", "w": ["$r^(3) − 2r^(2) − r + 2 = 0$", "$r^(3) + 2r^(2) + r + 2 = 0$", "$r^(2) + 2r − 1 = 0$", "$r^(3) + 2r^(2) − r + 2 = 0$", "$r^(3) − 2r^(2) + r − 2 = 0$", "$r^(3) + 2r^(2) − 2r − 1 = 0$", "$r^(4) + 2r^(3) − r^(2) − 2r = 0$"], "h": ["$r^(3) − 2r^(2) − r − 2 = 0$", "$r^(3) + 2r^(2) + r − 2 = 0$", "$r^(3) + 2r^(2) − r + 2 = 0$", "$r^(3) + r^(2) − 2r − 2 = 0$", "$r^(3) + 2r^(2) − r − 1 = 0$"]}, {"q": "What does the superscript $T$ signify in the notation of the eigenvector $V_(1) = (V_(11), V_(21))^(T)$?", "a": "Transposition", "w": ["Transformation", "Time derivative", "Temperature", "Tangent", "Time", "Translation", "Trace"], "h": ["Transformation", "Translation", "Transcription", "Transportation", "Transposon"]}, {"q": "To optimize a server farm’s cooling efficiency, you develop a thermal management program based on Newton’s Law of Cooling. Your code calculates the rate at which a CPU cools down. This programmed rate of change must be mathematically proportional to what specific value?", "a": "The temperature difference between the CPU and the ambient environment", "w": ["The CPU temperature alone", "The ambient temperature alone", "The time elapsed since startup", "The square of the CPU temperature", "The cooling fan speed", "The ratio of CPU temperature to ambient temperature", "The sum of CPU and ambient temperatures"], "h": ["The temperature sum between the CPU and the ambient environment", "The temperature ratio between the CPU and the ambient environment", "The temperature difference between the CPU and the cooling fan", "The temperature difference between the GPU and the ambient environment", "The temperature gradient between the CPU and the ambient environment"]}, {"q": "What is the general solution for the higher-order differential equation $y'''' + 2y'' − 5y' − 10y = 0$ given that its roots are $r = −2$ and $r = ±sqrt(5)$?", "a": "$y(x) = C_(1)e^(−2x) + C_(2)e^(sqrt(5)x) + C_(3)e^(−sqrt(5)x) + C_(4)e^(r_(4)x)$", "w": ["$y(x) = C_(1)e^(2x) + C_(2)e^(sqrt(5)x) + C_(3)e^(−sqrt(5)x)$", "$y(x) = C_(1)e^(−2x) + C_(2)e^(5x) + C_(3)e^(−5x)$", "$y(x) = C_(1)e^(−2x) + C_(2)xe^(−2x) + C_(3)e^(sqrt(5)x)$", "$y(x) = C_(1)e^(−2x) + C_(2)e^(sqrt(5)x)$", "$y(x) = C_(1)e^(2x) + C_(2)e^(5x) + C_(3)e^(−5x)$", "$y(x) = C_(1)e^(−2x) + C_(2)e^(−sqrt(5)x) + C_(3)xe^(−sqrt(5)x)$", "$y(x) = C_(1)e^(−2x) · C_(2)e^(sqrt(5)x) · C_(3)e^(−sqrt(5)x)$"], "h": ["$y(x) = C_(1)e^(2x) + C_(2)e^(sqrt(5)x) + C_(3)e^(−sqrt(5)x) + C_(4)e^(r_(4)x)$", "$y(x) = C_(1)e^(−2x) + C_(2)e^(sqrt(5)x) + C_(3)e^(sqrt(5)x) + C_(4)e^(r_(4)x)$", "$y(x) = C_(1)e^(−2x) + C_(2)e^(−sqrt(5)x) + C_(3)e^(−sqrt(5)x) + C_(4)e^(r_(4)x)$", "$y(x) = C_(1)e^(−2x) + C_(2)e^(sqrt(5)x) + C_(3)e^(−sqrt(5)x) + C_(4)e^(−r_(4)x)$", "$y(x) = C_(1)e^(−2x) + C_(2)e^(5x) + C_(3)e^(−5x) + C_(4)e^(r_(4)x)$"]}, {"q": "What does the matrix $A$ represent in the matrix-vector equation $x' = Ax + g$?", "a": "The coefficient matrix", "w": ["The vector of unknown functions", "The forcing vector", "The identity matrix", "The vector of constants", "The derivative vector", "The zero matrix", "The vector of eigenvalues"], "h": ["The coefficient vector", "The forcing matrix", "The fundamental matrix", "The augmented matrix", "The coefficient scalar"]}, {"q": "In developing a VR environment, your script needs to realistically animate a grandfather clock. Which physical phenomenon, modeled by a second-order differential equation derived from Newton’s second law, must you simulate to achieve this oscillatory motion?", "a": "The periodic motion of a pendulum", "w": ["Exponential decay of a radioactive sample", "Logistic population growth", "Newton’s Law of Cooling", "Free fall under gravity", "Population growth in a closed habitat", "Mixing of salt in a tank", "Charging of a capacitor"], "h": ["The non-periodic motion of a pendulum", "The exponential motion of a pendulum", "The linear motion of a pendulum", "The periodic decay of a pendulum", "The periodic growth of a pendulum"]}, {"q": "Express the variable $y$ in terms of $x$ and $x'$ given the first equation of the system: $x' = 6x − y$.", "a": "$y = 6x − x'$", "w": ["$y = x' − 6x$", "$y = 6x + x'$", "$y = x' + 6x$", "$y = 6x − 6x'$", "$y = frac(x'|6) − x$", "$y = x − 6x'$", "$y = −6x − x'$"], "h": ["$y = x' − 6x$", "$y = 6x + x'$", "$y = −6x − x'$", "$y = 6x' − x$", "$y = 6x − x''$"]}, {"q": "When using synthetic division to find the roots of the auxiliary equation $r^(3) + 2r^(2) − 5r − 10 = 0$, what are the possible rational roots based on the Rational Root Theorem?", "a": "$±1, ±2, ±5, ±10$", "w": ["$±1, ±2, ±5$", "$±1, ±10$ only", "$±1, ±2, ±3, ±5$", "$±1, ±2, ±10$", "$±1, ±5, ±10$", "$±2, ±5, ±10$", "$±1, ±2, ±5, ±10, ±20$"], "h": ["$±1, ±2, ±5, ±20$", "$±1, ±3, ±5, ±10$", "$±1, ±2, ±4, ±10$", "$±1, ±2, ±5, ±15$", "$1, 2, 5, 10$"]}, {"q": "You are writing hardware firmware for a microcontroller that monitors an LR series electrical circuit, modeled by the ODE $L frac(di|dt) + Ri = E(t)$. To correctly calibrate the sensor reading assigned to the variable $L$, what physical property of the circuit must you measure?", "a": "Inductance", "w": ["Resistance", "Voltage", "Current", "Capacitance", "Power", "Frequency", "Charge"], "h": ["Conductance", "Capacitance", "Reactance", "Resistance", "Induction"]}, {"q": "When expressing a homogeneous system in the shorthand matrix-vector equation form $x' = Ax + g$, what does the vector $g$ represent?", "a": "The zero vector", "w": ["The identity matrix", "A constant non-zero vector", "The eigenvector", "The coefficient matrix", "The vector of unknown functions", "A vector of ones", "The initial condition vector"], "h": ["The zero matrix", "The unit vector", "The ones vector", "The zero scalar", "The identity vector"]}, {"q": "When using the method of reduction of order to find a second solution, which formula correctly represents the general equation $y(x)$ if one solution $y_(1)(x)$ is given?", "a": "$y(x) = y_(1)(x) ∫ frac(e^(−∫P(x)dx)|y_(1)^(2)(x)) dx$", "w": ["$y(x) = y_(1)(x) ∫ frac(e^(∫P(x)dx)|y_(1)^(2)(x)) dx$", "$y(x) = y_(1)(x) ∫ frac(e^(−∫P(x)dx)|y_(1)(x)) dx$", "$y(x) = ∫ frac(e^(−∫P(x)dx)|y_(1)^(2)(x)) dx$", "$y(x) = y_(1)(x) ∫ frac(e^(−∫Q(x)dx)|y_(1)^(2)(x)) dx$", "$y(x) = y_(1)(x) ∫ frac(e^(∫P(x)dx)|y_(1)(x)) dx$", "$y(x) = y_(1)(x) ∫ e^(−∫P(x)dx) dx$", "$y(x) = y_(1)(x) frac(e^(−∫P(x)dx)|y_(1)^(2)(x))$"], "h": ["$y(x) = y_(1)(x) ∫ frac(e^(∫P(x)dx)|y_(1)^(2)(x)) dx$", "$y(x) = y_(1)(x) ∫ frac(y_(1)^(2)(x)|e^(−∫P(x)dx)) dx$", "$y(x) = y_(1)(x) ∫ frac(e^(−∫P(x)dx)|y_(1)^(3)(x)) dx$", "$y(x) = y_(1)(x) ∫ frac(e^(−∫Q(x)dx)|y_(1)^(2)(x)) dx$", "$y(x) = y_(1)(x) ∫ frac(e^(−∫P(x)dx)|y_(1)(x)) dx$"]}, {"q": "For the eigenvalue $λ_(2) = −3$ in the system $x' = −2x + 5y$ and $y' = x + 2y$, what is the corresponding eigenvector $V_(2)$?", "a": "$(−5, 1)^(T)$", "w": ["$(5, 1)^(T)$", "$(1, 1)^(T)$", "$(1, −5)^(T)$", "$(−1, 5)^(T)$", "$(1, 5)^(T)$", "$(0, 1)^(T)$", "$(−5, −1)^(T)$"], "h": ["$(5, 1)^(T)$", "$(−5, −1)^(T)$", "$(1, −5)^(T)$", "$(−1, 5)^(T)$", "$(−5, 2)^(T)$"]}, {"q": "You are writing an algorithm to simulate the degradation of a digital signal over a faulty transmission line, akin to the radioactive decay model $frac(dN|dt) = −λN$. What does the negative sign in your function mathematically enforce regarding the signal strength $N$?", "a": "It guarantees the signal strength decreases continuously as time progresses.", "w": ["It guarantees the signal strength increases continuously.", "It makes the signal strength oscillate.", "It keeps the signal strength constant.", "It makes the signal strength grow exponentially.", "It forces the signal strength to reach zero instantly.", "It means the signal strength is independent of time.", "It makes the rate of change independent of the signal strength."], "h": ["It guarantees the signal strength increases continuously as time progresses.", "It guarantees the signal strength decreases linearly as time progresses.", "It guarantees the signal strength decreases periodically as time progresses.", "It guarantees the signal strength decreases discontinuously as time progresses.", "It guarantees the signal strength decreases abruptly as time progresses."]}, {"q": "In the method of reduction of order, what is the prerequisite to using the shortcut formula?", "a": "You must be given one solution to the differential equation, $y_(1)(x)$.", "w": ["The equation must be non-homogeneous", "The auxiliary equation must have repeated roots", "The equation must be first-order", "The equation must have constant coefficients", "The auxiliary equation must have complex roots", "The equation must be exact", "You must know the initial conditions"], "h": ["You must be given one solution to the auxiliary equation, $y_(1)(x)$.", "You must be given one solution to the characteristic equation, $y_(1)(x)$.", "You must be given one solution to the differential equation, $y_(p)(x)$.", "You must find one solution to the differential equation, $y_(1)(x)$.", "You must be given one solution to the differential equation, $P(x)$."]}, {"q": "If the auxiliary equation of a derived higher-order differential equation factors to $(r − 5)(r − 5) = 0$, what is the multiplicity of the root $r = 5$?", "a": "2", "w": ["1", "0", "5", "3", "4", "10", "−5"], "h": ["1", "3", "4", "0", "−2"]}, {"q": "Your cybersecurity team is simulating the spread of a localized computer worm in a closed corporate network using the logistic growth model $frac(dP|dt) = rP(1 − frac(P|K))$. If $P$ is the number of infected machines, what does the parameter $K$ represent in your simulation?", "a": "The total carrying capacity, or maximum number of vulnerable machines on the network", "w": ["The infection rate per machine", "The number of machines infected at the start", "The time until all machines are infected", "The rate of change of the infected population at the start", "The time at which half of the machines are infected", "The number of machines patched per hour", "The initial infection rate"], "h": ["The total carrying capacity, or minimum number of vulnerable machines on the network", "The total carrying capacity, or maximum number of patched machines on the network", "The initial carrying capacity, or maximum number of vulnerable machines on the network", "The total growth capacity, or maximum number of vulnerable machines on the network", "The total carrying capacity, or average number of vulnerable machines on the network"]}, {"q": "Using the elimination method to solve the system $x' = 6x − y$ and $y'' = x + 4y$, what is the resulting single second-order equation for the function $x(t)$?", "a": "$x'' − 10x' + 25x = 0$", "w": ["$x'' + 10x' + 25x = 0$", "$x'' − 10x' − 25x = 0$", "$x'' − 5x' + 25x = 0$", "$x'' + 10x' − 25x = 0$", "$x'' − 10x' + 5x = 0$", "$x'' − 6x' + 25x = 0$", "$x'' − 4x' + 25x = 0$"], "h": ["$x'' + 10x' + 25x = 0$", "$x'' − 10x' − 25x = 0$", "$x'' − 10x' + 24x = 0$", "$x'' − 10x' + 26x = 0$", "$x'' − 11x' + 25x = 0$"]}, {"q": "What is the derivative $x'(t)$ if the general solution for $x(t)$ is $(C_(1) + C_(2)t)e^(5t)$?", "a": "$x'(t) = (5C_(1) + C_(2) + 5C_(2)t)e^(5t)$", "w": ["$x'(t) = (5C_(1) + 5C_(2)t)e^(5t)$", "$x'(t) = (C_(1) + C_(2) + 5C_(2)t)e^(5t)$", "$x'(t) = 5(C_(1) + C_(2)t)e^(4t)$", "$x'(t) = (5C_(1) + C_(2))e^(5t)$", "$x'(t) = (C_(2) + 5C_(2)t)e^(5t)$", "$x'(t) = (5C_(1) + C_(2)t)e^(5t)$", "$x'(t) = (C_(1) + C_(2)t)e^(5t)$"], "h": ["$x'(t) = (5C_(2) + C_(1) + 5C_(1)t)e^(5t)$", "$x'(t) = (5C_(1) + C_(2) + 5C_(2)t)e^(−5t)$", "$x'(t) = (5C_(1) − C_(2) + 5C_(2)t)e^(5t)$", "$x'(t) = (5C_(1) + C_(2) − 5C_(2)t)e^(5t)$", "$x'(t) = (5C_(1) + C_(2) + 5C_(2)t)e^(4t)$"]}, {"q": "What is the general form of a higher-order linear homogeneous differential equation?", "a": "$frac(d^(n)y|dx^(n)) + P_(1)(x) frac(d^(n−1)y|dx^(n−1)) + … + P_(n)(x)y = 0$", "w": ["$frac(d^(n)y|dx^(n)) + P_(1)(x) frac(d^(n−1)y|dx^(n−1)) + … + P_(n)(x)y = g(x)$", "$frac(d^(n)y|dx^(n)) · P_(1)(x) · … · P_(n)(x)y = 0$", "$y'' + P(x)y' + Q(x)y = g(x)$", "$y' + P(x)y = g(x)$", "$frac(d^(n)y|dx^(n)) + P_(1)(x) frac(d^(n−1)y|dx^(n−1)) + … + P_(n)(x)y = 1$", "$frac(d^(n)y|dx^(n)) = P_(1)(x) + … + P_(n)(x)$", "$P_(1)(x) frac(d^(n)y|dx^(n)) + … + P_(n)(x)y = g(x)$"], "h": ["$frac(d^(n)y|dx^(n)) + P_(1)(x) frac(d^(n−1)y|dx^(n−1)) + … + P_(n)(x)y = g(x)$", "$frac(d^(n)y|dx^(n)) + P_(1)(x) frac(d^(n−2)y|dx^(n−2)) + … + P_(n)(x)y = 0$", "$frac(d^(n)y|dx^(n)) + P_(n)(x) frac(d^(n−1)y|dx^(n−1)) + … + P_(1)(x)y = 0$", "$frac(d^(n)y|dx^(n)) + P_(1)(x) frac(d^(n−1)y|dx^(n)) + … + P_(n)(x)y = 0$", "$frac(d^(n)y|dx^(n)) + P_(1)(x) frac(d^(n−1)y|dx^(n−1)) + … + P_(n)(x)y^(2) = 0$"]}, {"q": "As a UI/UX developer, you want to script a realistic ‘bounce’ effect for a digital button using a mechanical spring-mass-damper mechanic. To accurately build the numerical solver for this animation, what type of mathematical model are you implementing?", "a": "A second-order linear differential equation", "w": ["A first-order separable equation", "A logistic growth equation", "A first-order exponential decay model", "A first-order linear equation", "A system with no damping term", "A separable equation in position only", "A Bernoulli equation"], "h": ["A second-order nonlinear differential equation", "A first-order linear differential equation", "A third-order linear differential equation", "A second-order linear difference equation", "A second-order linear integral equation"]}, {"q": "For the system $x' = −2x + 5y$ and $y' = x + 2y$, what is the eigenvector $V_(1)$ corresponding to the eigenvalue $λ_(1) = 3$?", "a": "$(1, 1)^(T)$", "w": ["$(−5, 1)^(T)$", "$(1, −1)^(T)$", "$(5, 1)^(T)$", "$(1, 5)^(T)$", "$(−1, 1)^(T)$", "$(5, −1)^(T)$", "$(0, 1)^(T)$"], "h": ["$(1, −1)^(T)$", "$(−1, 1)^(T)$", "$(1, 0)^(T)$", "$(1, 2)^(T)$", "$(2, 1)^(T)$"]}, {"q": "Under what specific condition is a system of $n$ linear first-order differential equations classified as homogeneous?", "a": "Every term $g_(i)$ is constant zero.", "w": ["Every term $g_(i)$ is constant and non-zero", "Every term $g_(i)$ depends on $t$", "The matrix $A$ is the zero matrix", "The matrix $A$ has all constant entries", "Every term $g_(i)$ equals 1", "The determinant of $A$ is zero", "The vector $x$ is the zero vector"], "h": ["Every term $g_(i)$ is constant one.", "Every term $g_(i)$ is constant nonzero.", "Some term $g_(i)$ is constant zero.", "Every term $a_(ij)$ is constant zero.", "No term $g_(i)$ is constant zero."]}, {"q": "Which vector is NOT a component of the expanded standard matrix form of an $n × n$ system of linear equations?", "a": "$P(x)$", "w": ["$x$ (vector of unknowns)", "$A$ (coefficient matrix)", "$g$ (forcing vector)", "$x'$ (vector of derivatives)", "$g_(1)(t)$ (an entry of the forcing vector)", "$a_(11)$ (an entry of the coefficient matrix)", "$x_(1)(t)$ (an entry of the unknown vector)"], "h": ["$g(t)$", "$A(t)$", "$x(t)$", "$x'(t)$", "$g_(i)(t)$"]}, {"q": "In solving a differential equation using reduction of order, substituting $C_(1) = 0$ and $C_(2) = 1$ into the integrated function $y(x) = C_(2)x^(2)ln(x) + C_(1)x^(2)$ yields which second solution $y_(2)(x)$?", "a": "$y_(2)(x) = x^(2)ln(x)$", "w": ["$y_(2)(x) = x^(2)$", "$y_(2)(x) = ln(x)$", "$y_(2)(x) = x^(2) + ln(x)$", "$y_(2)(x) = x^(2)ln(x) + 1$", "$y_(2)(x) = x ln(x)$", "$y_(2)(x) = frac(ln(x)|x^(2))$", "$y_(2)(x) = x^(2)e^(x)$"], "h": ["$y_(2)(x) = x^(3)ln(x)$", "$y_(2)(x) = x^(−2)ln(x)$", "$y_(2)(x) = frac(ln(x)|x^(2))$", "$y_(2)(x) = x ln(x^(2))$", "$y_(2)(x) = x^(2)ln(x + 1)$"]}, {"q": "You are programming a physics engine for a 3D racing game. To update a vehicle’s speed based on the simulated engine thrust applied over time, you must implement a function that relates acceleration to velocity. Which differential equation correctly models this mechanic?", "a": "$a = frac(dv|dt)$", "w": ["$a = frac(dx|dt)$", "$v = frac(da|dt)$", "$a = v·t$", "$a = frac(d^(2)v|dt^(2))$", "$v = a·frac(dx|dt)$", "$a = frac(dt|dv)$", "$v = frac(da|dx)$"], "h": ["$a = frac(dt|dv)$", "$a = −frac(dv|dt)$", "$a = frac(dv|dx)$", "$a = frac(dx|dt)$", "$v = frac(dv|dt)$"]}, {"q": "To solve the higher-order differential equation $y''' + 2y'' − y' − 2y = 0$, you must first find the roots of its auxiliary equation. What are these rational roots?", "a": "$r = 1, −1, −2$", "w": ["$r = 1, 1, −2$", "$r = −1, 2, −2$", "$r = 1, 2, −1$", "$r = 1, 2, 2$", "$r = −1, −1, 2$", "$r = 1, −2, −2$", "$r = 2, −2, 1$"], "h": ["$r = 1, −1, 2$", "$r = −1, −1, −2$", "$r = 1, 1, −2$", "$r = −1, 2, −2$", "$r = 1, −1, −1$"]}, {"q": "If the coordinates of an eigenvector yield the system $−5V_(11) + 5V_(21) = 0$ and $V_(11) − V_(21) = 0$, what is the relationship between the two components?", "a": "$V_(11) = V_(21)$", "w": ["$V_(11) = −V_(21)$", "$V_(11) = 5V_(21)$", "$V_(11) = 0$", "$V_(11) = −5V_(21)$", "$V_(11) = frac(V_(21)|5)$", "$V_(21) = 0$", "$V_(11) + V_(21) = 5$"], "h": ["$V_(11) = −V_(21)$", "$V_(11) = 5V_(21)$", "$V_(21) = 5V_(11)$", "$V_(11) = −5V_(21)$", "$V_(11) = V_(21) + 1$"]}, {"q": "What naive method solves a linear system of ODEs with constant coefficients by changing it into a single higher-order equation?", "a": "Elimination Method", "w": ["Laplace Transform", "Variation of Parameters", "Separation of Variables", "Matrix Exponential Method", "Undetermined Coefficients", "Integrating Factor Method", "Power Series Method"], "h": ["Estimation Method", "Evaluation Method", "Eigenvalue Method", "Elimination Theorem", "Eliminant Method"]}];
 var R={a:[0,10],b:[10,20],c:[20,35],all:[0,35]},cur="all",ver=[],sel={},key=false,showKey=false,pm=false,mathOn=true,L="ABCD";
 function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
@@ -239,7 +350,7 @@ function circlePath(){
 function header(c){
   var r=R[c],t=r[1]-r[0];
   var d=document.createElement("div");d.className="hd top";
-  d.innerHTML='<h1>CSAM 211 — Differential Equations</h1><div class="sub">Practice Exam · Q'+(r[0]+1)+'–'+r[1]+'<br>For practice purposes only. This is not the actual exam.</div>'+
+  d.innerHTML='<h1>CSAM 211 — Ordinary Differential Equations</h1><div class="sub">Practice Exam · Q'+(r[0]+1)+'–'+r[1]+'<br>For practice purposes only. This is not the actual exam.</div>'+
   '<div class="sc" id="scw" style="transform:rotate('+rnd(-4,4)+'deg)"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M22 '+rnd(64,70)+' Q'+rnd(40,48)+' '+rnd(42,48)+' 73 '+rnd(20,25)+'"/><path d="'+circlePath()+'"/></svg><b id="sc" class="n"></b><b class="d">'+t+'</b></div>'+
   '<div class="ins"><b>Instructions:</b> Choose the best answer for each item. '+(pm?'Write the letter of your answer on the yellow pad.':'Tap or click the letter of your answer to circle it.')+'</div>';
   return d;
@@ -320,7 +431,7 @@ function tabs(){
 var tbs=document.querySelectorAll("[data-r]");
 for(var j=0;j<tbs.length;j++)tbs[j].onclick=function(){cur=this.dataset.r;tabs();render();window.scrollTo(0,0);};
 document.getElementById("nv").onclick=function(){newVer(1);tabs();render();window.scrollTo(0,0);};
-document.getElementById("ak").onclick=function(){if(!key)key=true;else{key=false;sel={};off={};ver=D.map(mk);clearTimeout(nt);this.classList.remove("nudge");window.scrollTo(0,0);if(Math.random()<0.46)setTimeout(function(){pointHint("nv",REM.nv.t);},300);}tabs();render();};
+document.getElementById("ak").onclick=function(){if(!key){key=true;saveScore();}else{key=false;sel={};off={};ver=D.map(mk);clearTimeout(nt);this.classList.remove("nudge");window.scrollTo(0,0);if(Math.random()<0.46)setTimeout(function(){pointHint("nv",REM.nv.t);},300);}tabs();render();};
 
 function sizePad(){document.documentElement.style.setProperty("--tbh",document.getElementById("tb").offsetHeight+"px");}
 var pad=document.getElementById("pad"),rows=document.getElementById("rows");
@@ -629,4 +740,511 @@ textSize();newVer();tabs();render();
 var seen=false;try{seen=localStorage.getItem("tourDone2")==="1";}catch(e){}
 if(!seen)(document.fonts?document.fonts.ready:Promise.resolve()).then(startTour);
 startRem();
-</script></body></html>
+
+;document.getElementById("home").onclick=function(){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){try{location.hash="";}catch(x){}}location.reload();};
+function saveScore(){var s=0,a=0;D.forEach(function(x,n){if(sel[n]!==undefined){a++;if(ver[n][sel[n]]===x.a)s++;}});
+  if(!a)return;
+  try{var o=JSON.parse(localStorage.getItem("csamScores")||"{}")||{},r=o["ode"]||{n:0,best:0},p=Math.round(s/D.length*100);
+    r.s=s;r.t=D.length;r.last=p;r.best=Math.max(r.best||0,p);r.n=(r.n||0)+1;r.d=Date.now();o["ode"]=r;
+    localStorage.setItem("csamScores",JSON.stringify(o));}catch(e){}
+}</script>
+<script type="text/x-tpl" id="c-tf">#tb #home{display:inline-flex;align-items:center;justify-content:center;padding:7px 11px}
+#tb #home svg{display:block}
+
+:root{--bd:#d9d9d9;--tb:#fff;--fg:#1a1a1a;--bt:#1a1a1a;--bf:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bd:#2b2b2b;--tb:#1e1e1e;--fg:#eee;--bt:#eee;--bf:#161616}}
+:root[data-theme="dark"]{--bd:#2b2b2b;--tb:#1e1e1e;--fg:#eee;--bt:#eee;--bf:#161616}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bd);color:var(--fg);font:15px system-ui,sans-serif}
+#tb{left:0;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--tb);padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid #8884}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--tb);z-index:10}
+#tb button{font:inherit;font-size:14px;padding:7px 12px;border:1px solid #8886;border-radius:16px;background:var(--tb);color:var(--fg);cursor:pointer}
+#tb #ak{margin-left:auto;background:var(--bt);color:var(--bf);border-color:var(--bt);font-weight:600;border-radius:6px;padding:8px 18px}
+#sc{font-weight:600;padding:0 6px}
+#tb button.on{background:var(--bt);color:var(--bf)}.q{font-size:12.5pt}.big .q,.big .t,.big .n{font-size:22pt}.big .tf{min-width:110px;height:50px;gap:6px}.big .b{width:46px;height:46px;font-size:32px;padding-bottom:3px}.big .sel{font-size:20pt}.big .pk{font-size:46px}
+#wrap{width:794px;margin:12px auto;padding:0}
+.paper{position:relative;background:#fff;color:#111;box-shadow:0 1px 6px #0004;padding:10mm 16mm 12mm;font:12.5pt/1.4 "Times New Roman",Times,Georgia,serif}
+h1{font-size:17pt;margin:0;text-align:center}
+.sub{text-align:center;font-size:11pt;margin:2px 0 10px}
+.ln{display:flex;gap:16px;font-size:11.5pt;margin-bottom:8px}
+.ln span{flex:1;border-bottom:1px solid #111}.ln span.s{flex:0 0 110px}
+.ins{border:1px solid #111;padding:5px 9px;font-size:11pt;margin-bottom:14px}
+.q{margin:0 0 14px;display:flex;gap:8px;align-items:flex-start;break-inside:avoid;position:relative}
+.tf{flex:0 0 auto;display:flex;gap:4px;align-items:center;justify-content:center;min-width:64px;height:30px;border-bottom:1.5px solid #111;cursor:pointer}
+.b{width:30px;height:30px;border:3.5px solid #17306b;border-radius:50%;background:none;font:700 19px/1 Caveat,"Segoe Print","Bradley Hand",cursive;color:#17306b;cursor:pointer;padding:0 .26em 2px 0;display:flex;align-items:center;justify-content:center;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}.b svg{position:absolute;left:-3px;top:-3px;width:36px;height:36px;overflow:visible;pointer-events:none;fill:none;stroke:#17306b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.b svg path{vector-effect:non-scaling-stroke}
+@media (hover:hover){.b:hover{background:none}.b.on:hover{background:none}}
+.sel{font:italic 10.5pt "Times New Roman",serif;color:#aaa}.pk{font:700 28px/1 Caveat,"Segoe Print","Bradley Hand",cursive;color:#17306b;-webkit-print-color-adjust:exact;print-color-adjust:exact}.lock .tf{cursor:default}.tf.open{cursor:default}
+@media print{.sel{color:transparent}}
+.n{flex:0 0 auto;min-width:26px;font-weight:bold;margin-top:2px;position:relative}
+.t{flex:1}
+.m{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif}
+.t sub,.t sup{font-size:.7em;line-height:0}
+.mk{position:absolute;left:-8px;top:-16px;mix-blend-mode:multiply;pointer-events:none;z-index:2;-webkit-print-color-adjust:exact;print-color-adjust:exact}.mk svg{display:block}
+.ex{margin:4px 0 0;font-size:10.5pt;color:#b3322c;font-style:italic}
+.q.ok .ex{color:#1f7a3a}
+.lock .b{cursor:default}
+.scw{display:none;position:absolute;right:6mm;top:5mm;width:34mm;height:28mm;font:700 40px/1 "Segoe Print","Bradley Hand",cursive;color:#ee625b;transform:rotate(-3deg);pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.scw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#ee625b;stroke-width:3.2;stroke-linecap:round;vector-effect:non-scaling-stroke}.scw path{vector-effect:non-scaling-stroke}.scw .sn{position:absolute;left:21%;top:12%}.scw .sd{position:absolute;right:27%;bottom:14%}
+.scw{width:36mm;height:30mm;font:700 44px/1 Caveat,"Segoe Print","Bradley Hand",cursive}
+#res{display:none}
+#pad{position:fixed;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + var(--tbh,52px));width:min(34vw,150px);background:#f7cf4a;box-shadow:-3px 0 10px #0004;z-index:4;display:none;flex-direction:column;transition:transform .28s ease;color:#2a1f00}
+body.pm #pad{display:flex}#pad.shut{transform:translateX(100%)}
+#tab{position:absolute;left:-26px;top:38%;width:26px;height:64px;border:0;border-radius:8px 0 0 8px;background:#f7cf4a;color:#5a4300;font-size:20px;cursor:pointer;box-shadow:-3px 0 6px #0003}
+.phd{font:700 24px Caveat,"Segoe Print",cursive;padding:4px 12px 2px;border-bottom:3px double #c0392b99}
+#rows{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom,0px)}
+.rw{position:relative;display:flex;align-items:center;height:44px;border-bottom:2px solid #4b9be6;padding-left:12px;gap:4px}
+.rw b{font:700 22px Caveat,"Segoe Print",cursive;color:#5a4300;width:34px;flex:none}
+.rw input{width:46px;height:40px;border:0;background:transparent;font:700 32px Caveat,"Segoe Print",cursive;color:#17306b;text-transform:uppercase;text-align:center;outline:none;padding:0}
+.rw input:disabled{opacity:1;-webkit-text-fill-color:#17306b}
+body.pm .tf,body.pm .mk{display:none}body.pm .scw{right:auto;left:6mm}
+.pkm{position:absolute;pointer-events:none;mix-blend-mode:multiply;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pkm.o{left:4px;top:8px}.pkm.x{left:10px;top:8px}
+@media print{#pad{display:none!important}.hint,#tour{display:none!important}}
+.key{columns:5;font-size:12pt;display:none}.key div{margin-bottom:3px}
+.show .key{display:block}
+@media print{@page{size:A4;margin:12mm}body{background:#fff}#tb,body::before{display:none}#wrap{margin:0;padding:0;width:auto;zoom:1!important}.paper{box-shadow:none;padding:0}}
+#tb #ak.nudge{outline:3px solid #1d6fe8;outline-offset:3px;transform-origin:right center;animation:nudge 1.6s ease;position:relative;z-index:6}
+#tb #ak.ready{outline:3px solid #1d6fe8;outline-offset:3px}
+@keyframes nudge{0%{transform:scale(1);box-shadow:0 0 0 0 #1d6fe8cc}15%,45%,75%{transform:scale(1.3);box-shadow:0 0 0 4px #1d6fe866}30%,60%{transform:scale(1.12);box-shadow:0 0 0 14px #1d6fe800}100%{transform:scale(1);box-shadow:0 0 0 0 #1d6fe800}}
+#pad input:disabled{pointer-events:none}
+#tb #fz svg{display:inline-block;vertical-align:-2px;margin-left:4px}
+@media (min-width:700px){
+html.ph #pad{width:240px}
+html.ph #pad .ph{font-size:40px}
+html.ph #tab{left:-48px;width:48px;height:110px;font-size:38px}
+html.ph .rw{height:76px}
+html.ph .rw b{font-size:38px;width:62px}
+html.ph .rw input{width:80px;height:70px;font-size:54px}
+}
+html.fs,html.fs body{touch-action:pan-x pan-y}
+html.zm body{width:max-content;min-width:100%}html.zm #tb{width:100vw}
+#tb #help{width:36px;padding:7px 0;border-radius:50%;font-weight:700}
+#tour{position:fixed;inset:0;z-index:20;display:none}
+#tour.show{display:block}
+#spot{position:fixed;border:3px solid #1d6fe8;border-radius:10px;box-shadow:0 0 0 200vmax #0009;pointer-events:none}
+#card{position:fixed;left:50%;transform:translateX(-50%);width:min(360px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:#fff;color:#111;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px #0006;font:15px/1.45 system-ui,sans-serif}
+#card h2{margin:0 0 5px;font-size:18px}#card p{margin:0 0 12px}
+#card small{color:#666}
+#card .tn{display:flex;align-items:center;gap:8px;margin-top:6px}
+#card button{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid #bbb;background:#fff;color:#111;cursor:pointer}
+#card #tnext{background:#1d6fe8;border-color:#1d6fe8;color:#fff;font-weight:600}
+#card #tskip{margin-right:auto;border:0;padding-left:0;color:#555}
+body.touring #pad{transition:none}
+#spot.soft{box-shadow:0 0 0 200vmax #0004}
+#hand{position:fixed;z-index:2;width:44px;height:52px;margin:-1px 0 0 -16px;pointer-events:none;opacity:0;transform-origin:17px 2px;transition:left .65s ease,top .65s ease,opacity .25s,transform .15s;filter:drop-shadow(0 3px 4px #0007)}
+#hand.down{transform:scale(.82)}
+#rip{position:fixed;z-index:1;width:44px;height:44px;margin:-22px 0 0 -22px;border:3px solid #1d6fe8;border-radius:50%;pointer-events:none;opacity:0}
+#rip.go{animation:rip .55s ease-out}
+@keyframes rip{from{transform:scale(.2);opacity:1}to{transform:scale(1.5);opacity:0}}
+@media (min-width:700px){
+html.ph #tb #help{width:40px}
+html.ph #card{width:640px;font-size:28px;padding:24px 28px;border-radius:22px}
+html.ph #card h2{font-size:34px}
+html.ph #card button{padding:14px 26px;border-radius:14px}
+html.ph #card #tskip{padding-left:0}
+html.ph #hand{width:80px;height:94px;margin:-2px 0 0 -29px;transform-origin:30px 3px}
+html.ph #rip{width:76px;height:76px;margin:-38px 0 0 -38px;border-width:5px}
+}
+#papers.big .qq{font-size:22pt}
+#papers.big .L{font-size:18pt;width:32px;height:32px;line-height:28px}
+#papers.big .L svg{left:-5px;top:-5px;width:42px;height:42px}
+#tb #fz svg{display:inline-block;vertical-align:-2px;margin-left:4px}
+#card.hi{width:min(420px,calc(100% - 24px));text-align:center;padding:22px 22px 18px;border-top:8px solid #1d6fe8;border-radius:20px}
+#card.hi h2{font-size:27px;margin:4px 0 12px;color:#1d6fe8}
+#card.hi p{font-size:18px;line-height:1.55;white-space:pre-line;margin-bottom:16px}
+#card.hi #tback{display:none}
+@media (min-width:700px){
+html.ph #card.hi{width:720px;padding:38px 36px 28px;border-top-width:14px;border-radius:30px}
+html.ph #card.hi h2{font-size:50px}
+html.ph #card.hi p{font-size:34px}
+}
+#card.hi svg.cap{display:block;width:2em;height:2em;margin:0 auto 4px}
+#card.hi svg.spk{width:1.15em;height:1.15em;vertical-align:-.2em;color:#1d6fe8}
+.hint{position:fixed;z-index:7;pointer-events:none;color:#fff}
+.hint svg{display:block;width:36px;height:42px;animation:hb 1.6s ease-in-out infinite;filter:drop-shadow(0 2px 2px #0005)}
+.hint .n{position:relative;display:block;max-width:calc(100vw - 16px);background:#1d6fe8;padding:7px 42px 8px 12px;border-radius:2px;box-shadow:0 2px 6px #0004;transform:rotate(-1.2deg);font:700 22px/1.1 Caveat,"Segoe Print","Bradley Hand",cursive}
+.hint button{position:absolute;top:5px;right:5px;width:28px;height:28px;padding:0;border:1.5px solid #fff;border-radius:50%;background:#fff;color:#1d6fe8;font:700 18px/1 system-ui,sans-serif;cursor:pointer;pointer-events:auto;box-shadow:0 1px 2px #0003}
+.hint button::before{content:"";position:absolute;inset:-7px}
+.hint button:hover,.hint button:active{background:#0b3f94;color:#fff}
+@keyframes hb{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+#tb button.glow{outline:2px solid var(--fg);outline-offset:3px}
+</script>
+<script type="text/x-tpl" id="b-tf"><div id="tb"><button id="home" aria-label="Back to home" title="Home"><svg viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8H2M5 4.5L1.5 8 5 11.5"/><path d="M16 8l8-6.5L32 8M18.5 7v7h4v-4.5h3V14h4V7"/></svg></button><button id="sh">↻ Shuffle</button><button id="pmb">Yellow pad</button><button id="mt">Math: On</button><button id="fz" aria-label="Make text bigger">Txt<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="help" aria-label="Show tutorial" title="Show tutorial">?</button><button id="ak">Check answers</button></div>
+<div id="wrap"><div class="paper" id="paper">
+<h1>CSAM — Final Examination Reviewer</h1>
+<div class="sub">Discrete Structure 2 · True or False · Q1–50<br>For practice purposes only. This is not the actual exam.</div>
+<div class="ins"><b>Instructions:</b> <span id="it"></span></div>
+<div class="scw" id="scw"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M22 68Q44 46 73 22"/><path d="M50 6C25 4 6 26 8 52C10 78 34 96 60 92C84 88 96 64 92 40C88 18 70 6 50 6Z"/></svg><b class="sn" id="sn"></b><b class="sd">50</b></div>
+<div id="qs"></div>
+</div></div>
+<aside id="pad" class="shut"><button id="tab" aria-label="Slide pad in or out">›</button><div class="phd">Answers</div><div id="rows"></div></aside>
+<div id="tour" role="dialog" aria-modal="true" aria-labelledby="th"><div id="spot"></div><div id="rip"></div><svg id="hand" viewBox="0 0 48 56" aria-hidden="true"><path d="M13 5c0-5 8-5 8 0v18c1-3 7-3 7 1c1-3 7-2 7 2c1-2.500 7-2 7 2v10c0 10-6 16-15 16h-3c-6 0-9-3-13-9L5 35c-3-5 2-9 6-5l2 3z" fill="#fff" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/><path d="M21 23v9M28 25v7M35 27v6" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/></svg><div id="card"><small id="tc"></small><h2 id="th"></h2><p id="tx"></p><div class="tn"><button id="tskip">Skip</button><button id="tback">Back</button><button id="tnext">Next</button></div></div></div>
+</script>
+<script type="text/x-tpl" id="j-tf">
+var D=[{"q":"Two events are considered mutually exclusive if they have overlapping elements in their sets of outcomes.","a":"F","e":"Mutually exclusive events have NO overlapping outcomes; they cannot occur together."},{"q":"To solve a linear recurrence relation, you look for solutions of the form *a*_{*n*} = *r*^{*n*}, where *r* is a constant.","a":"T","e":"This is the standard approach: substitute *a*_{*n*} = *r*^{*n*} to get the characteristic equation."},{"q":"A continuous probability distribution can compute the probability of an interval by adding individual values.","a":"F","e":"Continuous distributions use integration (area under the curve); adding individual values is for discrete distributions."},{"q":"A spanning tree of a connected graph G is a subgraph that is a tree and contains all the vertices of G.","a":"T","e":"Definition of a spanning tree."},{"q":"In a linear homogeneous recurrence relation, the term “homogeneous” refers to the absence of a constant term.","a":"T","e":"Homogeneous means no extra term (constant or function of *n*) besides the terms involving earlier *a*’s."},{"q":"Expected value can be categorical, numerical, or boolean depending on the type of event.","a":"F","e":"Expected value is a numerical quantity (weighted average of numerical outcomes)."},{"q":"The height of a tree is defined as the number of vertices traversed to get to the closest node from the root.","a":"F","e":"Height is the length of the longest path from the root to a leaf (deepest node), not the closest."},{"q":"The recurrence relation *a*_{*n*} = 2*a*_{*n*−1} + 1 is an example of a homogeneous recurrence relation.","a":"F","e":"The “+ 1” is a constant term, so it is non-homogeneous."},{"q":"If a characteristic equation has two distinct roots, the general solution takes the form *a*_{*n*} = *k*_{1}(*r*_{1})^{*n*} + *k*_{2}(*r*_{2})^{*n*}.","a":"T","e":"Standard solution for two distinct roots."},{"q":"The notation *Y*~*U*(*a*,*b*) indicates that the variable *Y* follows a uniform continuous distribution ranging from *a* to *b*.","a":"T","e":"*U*(*a*,*b*) denotes the continuous uniform distribution on [*a*, *b*]."},{"q":"The Fibonacci sequence is an example of a recursively defined sequence.","a":"T","e":"*F*_{*n*} = *F*_{*n*−1} + *F*_{*n*−2} with initial values."},{"q":"Frequency distribution tables assign a frequency to each distinct outcome in the sample space.","a":"T","e":"That is exactly what a frequency table does."},{"q":"In a discrete probability distribution, the graph is made up of a smooth continuous curve.","a":"F","e":"Discrete distributions are shown as separate bars/points; smooth curves belong to continuous distributions."},{"q":"The sample space refers to all preferred outcomes in a probability experiment.","a":"F","e":"The sample space is the set of ALL POSSIBLE outcomes; preferred outcomes form an event."},{"q":"Two graphs are isomorphic if there is a one-to-one correspondence between their vertices that preserves adjacency.","a":"T","e":"Definition of graph isomorphism."},{"q":"Bayes’ Theorem shows the relationship between two events by computing their different conditional probabilities.","a":"T","e":"It relates *P*(*A*|*B*) to *P*(*B*|*A*)."},{"q":"A recursive formula only requires the recursion equation to fully define the sequence.","a":"F","e":"Initial condition(s) are also required."},{"q":"The expected value for numerical variables is calculated using the formula *E*(*x*) = *np*.","a":"F","e":"*np* applies only to a binomial distribution; in general *E*(*X*) = Σ *x*·*P*(*x*)."},{"q":"An experiment is defined as a group of one or more trials.","a":"T","e":"Definition used in the course."},{"q":"In a directed graph (digraph), the arc *e* = (*u*, *v*) means *u* is the terminal vertex and *v* is the initial vertex.","a":"F","e":"*u* is the initial vertex and *v* is the terminal vertex."},{"q":"The recurrence relation *a*_{*n*} = *a*_{*n*−1} × *a*_{*n*−2} is considered a linear recurrence relation.","a":"F","e":"The product of terms makes it non-linear."},{"q":"Recursion is the process of choosing a starting term and repeatedly applying the same process to each term to arrive at the following term.","a":"T","e":"Definition of recursion for sequences."},{"q":"Linearity of expectation states that the expected value of the sum of random variables is always equal to the sum of their individual expected values, but only if they are independent.","a":"F","e":"Linearity holds ALWAYS; independence is not required."},{"q":"An isolated vertex is a vertex with a degree of 1.","a":"F","e":"An isolated vertex has degree 0."},{"q":"If *P*(*B*) > 0, the conditional probability of *A* given *B* is expressed as *P*(*A*|*B*) = *P*(*A* ∩ *B*)/*P*(*B*).","a":"T","e":"Definition of conditional probability."},{"q":"If a characteristic equation has a single root *r*, the explicit formula is given by *a*_{*n*} = *k*_{1}(*r*)^{*n*} + *k*_{2}(*r*)^{*n*}.","a":"F","e":"For a repeated root: *a*_{*n*} = (*k*_{1} + *k*_{2}*n*)*r*^{*n*}."},{"q":"The degree of a vertex in a graph is the number of vertices adjacent to it.","a":"F","e":"Degree is the number of EDGES incident to the vertex (loops count twice)."},{"q":"A graph is called complete if there is an edge between every pair of vertices.","a":"T","e":"Definition of a complete graph."},{"q":"A tree is defined as an acyclic, connected graph with one node designated as the root.","a":"T","e":"Definition of a (rooted) tree used in the course."},{"q":"Sibling nodes in a tree are nodes that share the same parent.","a":"T","e":"Definition of siblings."},{"q":"If the probability of event *A* occurring is not affected by the occurrence of event *B*, the two events are dependent.","a":"F","e":"If *B* does not affect *A*, the events are INDEPENDENT."},{"q":"A subgraph *H* of *G* must contain all the edges of *G* to be considered a valid subgraph.","a":"F","e":"A subgraph only needs vertices and edges that are subsets of *G*’s."},{"q":"A characteristic equation is used to find explicit formulas for solutions of linear homogeneous recurrence relations.","a":"T","e":"Solving it gives the roots used in the explicit formula."},{"q":"The expected value of a random variable is essentially a weighted average of possible outcomes.","a":"T","e":"Each outcome is weighted by its probability."},{"q":"The values needed to start computing with a recurrence relation are called the fundamental solutions.","a":"F","e":"They are called initial conditions."},{"q":"In a rooted tree, every edge is directed toward the root.","a":"F","e":"Edges are conventionally directed away from the root."},{"q":"In Bayes’ Theorem, the term *P*(*B*|*A*) represents the posterior probability.","a":"F","e":"*P*(*B*|*A*) is the likelihood; the posterior is *P*(*A*|*B*)."},{"q":"The order of a recurrence relation is determined by the maximum number of previous terms it depends on.","a":"T","e":"e.g., *a*_{*n*} depending on *a*_{*n*−1} and *a*_{*n*−2} is order 2."},{"q":"The formula for the probability of the intersection of two independent events *A* and *B* is *P*(*A* and *B*) = *P*(*A*) × *P*(*B*).","a":"T","e":"Multiplication rule for independent events."},{"q":"If the likelihood of drawing a heart from a deck is 1/4, drawing a second heart from the remaining deck is an example of conditional probability.","a":"T","e":"The second draw depends on the first (without replacement)."},{"q":"A sequence is an enumerated collection of objects in which repetitions are not allowed.","a":"F","e":"In a sequence, repetitions ARE allowed and order matters."},{"q":"The edges of a tree are strictly referred to as nodes.","a":"F","e":"Edges connect nodes; the nodes are the vertices."},{"q":"A graph is a finite set of objects called vertices equipped with a symmetric and binary edge relation between them.","a":"T","e":"Definition of a (simple, undirected) graph."},{"q":"In the formula *E*[*X* + *Y*] = *E*[*X*] + *E*[*Y*], *X* and *Y* must be independent variables.","a":"F","e":"Linearity of expectation does not require independence."},{"q":"A uniform distribution is one in which all of the outcomes are equally likely.","a":"T","e":"Definition of a uniform distribution."},{"q":"Experimental probability is assigned to an event based solely on theoretical formulas rather than actual trial results.","a":"F","e":"Experimental probability comes from actual trial results; theoretical uses formulas."},{"q":"If a die is rolled, getting a 5 is considered an experiment rather than a single trial outcome.","a":"F","e":"Rolling the die is the experiment; getting a 5 is an outcome/event."},{"q":"A recurrence relation is a function *T*(*n*) defined in terms of the values of *T*(*k*) for input values *k* < *n*.","a":"T","e":"Definition of a recurrence relation."},{"q":"A vertex *v* with an indegree of 0 is called a sink.","a":"F","e":"Indegree 0 = source; a sink has outdegree 0."},{"q":"The sum of the probability of an event and the probability of its complement is always equal to 1.","a":"T","e":"*P*(*A*) + *P*(*A*′) = 1."}];
+var ord=D.map(function(_,i){return i}),sel={},chk=false;
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+var mathOn=true,pm=false;
+try{if(localStorage.getItem("mathOn")==="0")mathOn=false;}catch(e){}
+var SUP={"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","−":"⁻","+":"⁺","n":"ⁿ"},SUB={"0":"₀","1":"₁","2":"₂","3":"₃","4":"₄","5":"₅","6":"₆","7":"₇","8":"₈","9":"₉","−":"₋","+":"₊","a":"ₐ","n":"ₙ"};
+function conv(i,M,c){var r="";for(var j=0;j<i.length;j++){if(M[i[j]])r+=M[i[j]];else return c+"("+i+")"}return r}
+function fmt(s){return s.split(/(\*[^*]+\*|_\{[^}]*\}|\^\{[^}]*\})/).map(function(p){
+ if(!p)return"";var c=p[0],i=p.slice(2,-1).replace(/\*/g,"");
+ if(c==="*")return mathOn?"<i>"+esc(p.slice(1,-1))+"</i>":esc(p.slice(1,-1));
+ if(c==="_")return mathOn?"<sub><i>"+esc(i)+"</i></sub>":esc(conv(i,SUB,"_"));
+ if(c==="^")return mathOn?"<sup><i>"+esc(i)+"</i></sup>":esc(conv(i,SUP,"^"));
+ return esc(p)}).join("")}
+function rnd(a,b){return a+Math.random()*(b-a)}
+function markSvg(ok,s){
+  var p;
+  if(ok)p='<path d="M'+rnd(3,6)+' '+rnd(47,52)+' Q'+rnd(80,105)+' '+rnd(31,36)+' '+rnd(188,197)+' '+rnd(6,12)+'"/>';
+  else p='<path d="M'+rnd(2,5)+' '+rnd(26,30)+' Q'+rnd(14,20)+' '+rnd(16,20)+' '+rnd(30,34)+' '+rnd(3,7)+'"/><path d="M'+rnd(4,8)+' '+rnd(2,6)+' Q'+rnd(16,20)+' '+rnd(14,18)+' '+rnd(28,32)+' '+rnd(26,30)+'"/>';
+  var sz=(ok?rnd(150,190):rnd(38,50))*(s||1),vb=ok?'0 0 200 56':'0 0 36 32',hh=ok?sz*56/200:sz*32/36;
+  return '<svg viewBox="'+vb+'" width="'+sz+'" height="'+hh+'" style="margin:'+(ok?(-12*(s||1))+'px 0 0':(8*(s||1))+'px 0 0 '+(10*(s||1))+'px')+';transform:rotate('+(ok?rnd(-4,4):rnd(-6,6))+'deg) translate('+rnd(-2,2)+'px,'+rnd(-3,3)+'px)" fill="none" stroke="#ee625b" stroke-width="'+(ok?rnd(3,4.4):rnd(2.2,3.2))+'" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
+}
+function circlePath(){
+  var n=10,gap=rnd(-.08,-.02),a0=rnd(0,6.283),dr=Math.random()<.5?1:-1,span=6.283*(1-gap),rx=rnd(44,49),ry=rnd(44,49),dft=rnd(-.07,.07),P=[],i;
+  for(i=0;i<=n;i++){var a=a0+dr*span*i/n,r=rnd(.92,1.06)*(1+dft*i/n);P.push([Math.max(2,Math.min(98,50+rx*r*Math.cos(a))),Math.max(2,Math.min(98,50+ry*r*Math.sin(a)))]);}
+  var d='M'+P[0][0].toFixed(1)+' '+P[0][1].toFixed(1);
+  for(i=0;i<n;i++){var q0=P[Math.max(i-1,0)],q1=P[i],q2=P[i+1],q3=P[Math.min(i+2,n)];
+    d+=' C'+(q1[0]+(q2[0]-q0[0])/6).toFixed(1)+' '+(q1[1]+(q2[1]-q0[1])/6).toFixed(1)+' '+(q2[0]-(q3[0]-q1[0])/6).toFixed(1)+' '+(q2[1]-(q3[1]-q1[1])/6).toFixed(1)+' '+q2[0].toFixed(1)+' '+q2[1].toFixed(1);}
+  return d;
+}
+var op=-1;
+function tfHtml(n,s){
+ if(chk)return '<span class="tf" data-n="'+n+'">'+(s?'<b class="pk">'+s+'</b>':'')+'</span>';
+ if(op===n)return '<span class="tf open" data-n="'+n+'">'+["T","F"].map(function(v){return '<button class="b" data-v="'+v+'">'+v+'</button>'}).join("")+'</span>';
+ return '<span class="tf" data-n="'+n+'">'+(s?'<b class="pk">'+s+'</b>':'<span class="sel">select</span>')+'</span>';
+}
+function render(){
+ var h="";
+ ord.forEach(function(n,p){
+  var d=D[n],s=sel[n],ok=chk&&s===d.a;
+  h+='<div class="q'+(chk?(ok?' ok':' bad'):'')+'">'+tfHtml(n,s)+
+   '<span class="n">'+(p+1)+'.'+(chk?'<span class="mk">'+markSvg(ok)+'</span>':'')+'</span><div class="t">'+fmt(d.q)+
+   '</div></div>'});
+ document.getElementById("qs").innerHTML=h;
+ document.getElementById("paper").classList.toggle("lock",chk);
+ document.getElementById("paper").classList.toggle("show",chk);
+ var sc=0,an=0;D.forEach(function(d,n){if(sel[n]){an++;if(sel[n]===d.a)sc++}});
+ var sw=document.getElementById("scw");sw.style.display=chk?"block":"none";
+ if(chk){sw.style.transform='rotate('+rnd(-4,4)+'deg)';sw.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M22 '+rnd(64,70)+' Q'+rnd(40,48)+' '+rnd(42,48)+' 73 '+rnd(20,25)+'"/><path d="'+circlePath()+'"/></svg><b class="sn">'+sc+'</b><b class="sd">50</b>';}
+ document.getElementById("ak").textContent=chk?"Answer again":"Check answers";
+ document.body.classList.toggle("pm",pm);
+ document.getElementById("pmb").classList.toggle("on",pm);
+ document.getElementById("mt").textContent="Math: "+(mathOn?"On":"Off");
+ document.getElementById("it").innerHTML=pm?"Write <b>T</b> (TRUE) or <b>F</b> (FALSE) beside each number on the yellow pad.":"Tap the blank before each number, then choose <b>T</b> if the statement is TRUE or <b>F</b> if it is FALSE. Tap your answer to change it.";
+ renderPad();sizePad();ready();
+}
+document.getElementById("qs").onclick=function(e){
+ if(chk){nudge();return}var t=e.target.closest(".tf");if(!t)return;
+ var n=+t.dataset.n,b=e.target.closest(".b");
+ if(b){sel[n]=b.dataset.v;op=-1;}else{op=(op===n)?-1:n;}
+ render();
+};
+document.getElementById("ak").onclick=function(){clearTimeout(nt);this.classList.remove("nudge");if(chk){sel={};op=-1;chk=false;if(Math.random()<0.46)setTimeout(function(){pointHint("sh",REM.sh.t);},300);}else{chk=true;saveScore();}render();window.scrollTo(0,0)};
+document.getElementById("fz").onclick=function(){
+  var top=$("tb").getBoundingClientRect().bottom,at=null,qs=document.querySelectorAll("#qs .q");
+  [].some.call(qs,function(o,i){if(window.scrollY>0&&o.getBoundingClientRect().bottom>top){at=i;return true;}return false;});
+  big=!big;try{localStorage.setItem("bigText",big?"1":"0");}catch(e){}
+  textSize();sizePad();
+  if(at!==null){qs[at].scrollIntoView();window.scrollBy(0,-$("tb").offsetHeight-8);}
+};
+document.getElementById("sh").onclick=function(){
+ for(var i=ord.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=ord[i];ord[i]=ord[j];ord[j]=t}
+ chk=false;render();window.scrollTo(0,0)};var pad=document.getElementById("pad"),rows=document.getElementById("rows"),tab=document.getElementById("tab");
+function sizePad(){document.documentElement.style.setProperty("--tbh",document.getElementById("tb").offsetHeight+"px")}
+function renderPad(){var h="";
+ for(var p=0;p<ord.length;p++){var n=ord[p],v=sel[n]||"",okk=sel[n]===D[n].a,pk=chk?'<span class="pkm '+(okk?'o':'x')+'">'+markSvg(okk,.5)+'</span>':'';
+  h+='<div class="rw">'+pk+'<b>'+(p+1)+'.</b><input data-p="'+p+'" maxlength="2" value="'+v+'" autocomplete="off" autocapitalize="characters" spellcheck="false"'+(chk?' disabled':'')+'></div>';}
+ rows.innerHTML=h}
+rows.addEventListener("input",function(e){var t=e.target,p=+t.dataset.p,n=ord[p],v=t.value.toUpperCase().replace(/[^TF]/g,"").slice(-1);t.value=v;
+ if(v){sel[n]=v;var nx=rows.querySelector('input[data-p="'+(p+1)+'"]');if(nx)nx.focus()}else delete sel[n];ready()});
+rows.addEventListener("focusin",function(e){if(e.target.select)e.target.select()});
+document.getElementById("pmb").onclick=function(){pm=!pm;op=-1;if(pm){pad.classList.remove("shut");tab.textContent="›"}render()};
+tab.onclick=function(){this.textContent=pad.classList.toggle("shut")?"‹":"›"};
+document.getElementById("mt").onclick=function(){mathOn=!mathOn;try{localStorage.setItem("mathOn",mathOn?"1":"0");}catch(e){}render()};
+var P=document.getElementById("wrap"),big=false;
+try{big=localStorage.getItem("bigText")==="1";}catch(e){}
+var nt,rt;
+function nudge(){
+  var a=document.getElementById("ak");
+  a.classList.remove("nudge");void a.offsetWidth;a.classList.add("nudge");
+  clearTimeout(nt);nt=setTimeout(function(){a.classList.remove("nudge");},1600);
+}
+function ready(){
+  var a=document.getElementById("ak"),full=!chk&&Object.keys(sel).length===D.length,was=a.classList.contains("ready");
+  a.classList.toggle("ready",full);
+  if(full&&!was){nudge();rt=setInterval(nudge,3800);}
+  if(!full&&was){clearInterval(rt);clearTimeout(nt);a.classList.remove("nudge");}
+}
+var uz=1;
+function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+function baseZoom(){return Math.min(1,document.documentElement.clientWidth/820);}
+function fit(){P.style.zoom=baseZoom()*(isFs()?uz:1);var z=isFs()&&uz>1;P.style.marginLeft=z?"0":"";document.documentElement.classList.toggle("zm",z);}
+var pinch=null;
+function gap(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
+document.addEventListener("touchstart",function(e){
+  if(isFs()&&e.touches.length===2&&!e.target.closest("#pad,#tb"))pinch={d:gap(e.touches),z:uz};
+},{passive:true});
+document.addEventListener("touchmove",function(e){
+  if(!pinch||e.touches.length!==2)return;
+  e.preventDefault();
+  var t=e.touches,x=(t[0].clientX+t[1].clientX)/2,y=(t[0].clientY+t[1].clientY)/2;
+  var a=P.getBoundingClientRect(),fx=(x-a.left)/a.width,fy=(y-a.top)/a.height;
+  uz=Math.max(1,Math.min(4,pinch.z*gap(t)/pinch.d));fit();
+  var c=P.getBoundingClientRect();window.scrollBy(c.left+fx*c.width-x,c.top+fy*c.height-y);
+},{passive:false});
+document.addEventListener("touchend",function(e){if(e.touches.length<2)pinch=null;},{passive:true});
+function fsChange(){document.documentElement.classList.toggle("fs",isFs());uz=1;fit();sizePad();}
+document.addEventListener("fullscreenchange",fsChange);
+document.addEventListener("webkitfullscreenchange",fsChange);
+document.addEventListener("click",function(){
+  var d=document,el=d.documentElement;
+  if(d.fullscreenElement||d.webkitFullscreenElement)return;
+  var f=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!f)return;
+  try{var r=f.call(el);if(r&&r.catch)r.catch(function(){});}catch(e){}
+},true);
+function textSize(){document.getElementById("paper").classList.toggle("big",big);var b=$("fz");b.querySelector("path").setAttribute("d",big?"M8 2v12M3 9l5 5 5-5":"M8 14V2M3 7l5-5 5 5");b.setAttribute("aria-label",big?"Make text smaller":"Make text bigger");b.classList.toggle("on",big)}
+function tabs(){render()}
+rows.addEventListener("click",function(e){if(chk&&e.target.closest(".rw"))nudge()});
+window.addEventListener("resize",function(){fit();sizePad()});
+var STEPS=[
+ {h:"Welcome",x:"True or False reviewer for the Final Exam. Take a quick tour of the buttons first. This is practice only, not the actual exam.\n\nGood luck!"},
+ {t:"#qs .q:nth-child(1)",d:"answer",pm:false,h:"Answer a question",x:"Tap the blank before the number, then tap T (true) or F (false). Tap your answer to change it."},
+ {h:"Full screen and zoom",d:"zoom",x:"On supported browsers, tapping anywhere turns on full screen. Use your back gesture or the Esc key to leave. On a phone, pinch with two fingers to zoom."},
+ {t:"#pmb",pm:false,h:"Yellow pad",d:"padBtn",x:"Prefer to write your answers on a separate sheet? This button turns the yellow pad on and off."},
+ {t:"#pad",pm:true,h:"Write on the pad",d:"write",x:"Type T or F beside each number. It moves to the next line for you. Scroll the pad to reach all 50."},
+ {t:"#tab",pm:true,h:"Slide the pad",d:"slide",x:"Use this yellow tab to slide the pad away so you can read, then slide it back."},
+ {t:"#mt",h:"Math display",d:"math",x:"Math: On shows formulas in textbook style. Turn it off to see them as plain text."},
+ {t:"#fz",h:"Text size",d:"txt",x:"Txt with an up arrow makes the questions bigger. Txt with a down arrow brings them back to normal. Your answers stay."},
+ {t:"#sh",h:"Shuffle",d:"fresh",x:"Mixes up the order of the questions. Your answers stay with their questions."},
+ {t:"#ak",h:"Check answers",d:"check",x:"See your score, with a check or X on each number. Once all 50 are answered, this button pulses with a blue outline."},
+ {t:"#ak",h:"Answer again",d:"again",x:"After checking, this same button says Answer again. Tap it to clear your answers and retry. Answers are locked until then, and the button lights up if you try."},
+ {t:"#help",h:"Need a refresher?",d:"help",x:"Tap ? any time to replay this tour. You're ready. Good luck!"}
+];
+var ti=-1,saved=null,tour=document.getElementById("tour"),spot=document.getElementById("spot"),card=document.getElementById("card");
+function $(i){return document.getElementById(i);}
+function setPm(v){
+  pm=v;document.body.classList.toggle("pm",v);document.body.classList.remove("padshut");
+  pad.classList.remove("shut");$("tab").textContent="›";tabs();render();
+}
+function place(){
+  if(ti<0)return;
+  card.style.cssText="";
+  if(STEPS[ti].t==="#pad"){card.style.left="12px";card.style.transform="none";card.style.width=Math.min(640,pad.getBoundingClientRect().left-24)+"px";if(document.documentElement.clientWidth<700)card.style.width=Math.min(360,pad.getBoundingClientRect().left-24)+"px";}
+  var st=STEPS[ti],el=st.t&&document.querySelector(st.t),W=document.documentElement.clientWidth,H=window.innerHeight,c=card.style;
+  spot.classList.toggle("soft",!!st.d&&st.d!=="answer");
+  if(!el){spot.style.cssText="left:50%;top:50%;width:0;height:0;border:0";c.top=(st.d?Math.max(12,H-card.offsetHeight-12):Math.max(12,(H-card.offsetHeight)/2))+"px";return;}
+  var r=el.getBoundingClientRect(),g=5;
+  var x=Math.max(2,r.left-g),y=Math.max(2,r.top-g),w=Math.min(W-2,r.right+g)-x,h=Math.min(H-2,r.bottom+g)-y;
+  spot.style.cssText="left:"+x+"px;top:"+y+"px;width:"+w+"px;height:"+h+"px";
+  var ch=card.offsetHeight,top;
+  if(st.d&&st.d!=="answer")top=H-ch-12;else if(y+h+12+ch<=H-12)top=y+h+12;else if(y-12-ch>=12)top=y-12-ch;else top=H-ch-12;
+  c.top=Math.max(12,top)+"px";
+  if(st.t==="#pad"){c.top=Math.max(12,H-card.offsetHeight-12)+"px";}
+}
+var run=0,snap=null,H$=document.getElementById("hand"),rip=document.getElementById("rip");
+function copy(o){var r={},k;for(k in o)r[k]=o[k];return r}
+function takeSnap(){return{sel:copy(sel),ord:ord.slice(),chk:chk,mathOn:mathOn,big:big}}
+function putSnap(s){sel=copy(s.sel);ord=s.ord;chk=s.chk;mathOn=s.mathOn;big=s.big;op=-1;redraw()}
+function redraw(){textSize();render();place()}
+function blank(){sel={};chk=false;op=-1;redraw()}
+function sample(){blank();for(var p=0;p<3;p++){var n=ord[p];sel[n]=p===1?(D[n].a==="T"?"F":"T"):D[n].a}redraw()}
+function stopDemo(){
+  run++;H$.style.opacity=0;rip.className="";P.style.transform="";pad.style.transition="";
+  clearTimeout(nt);$("ak").classList.remove("nudge");
+  if(snap){var s=snap;snap=null;putSnap(s);}
+}
+function wait(ms,id){return new Promise(function(ok){setTimeout(function(){if(id===run)ok();},ms);});}
+function point(el,dx){
+  if(!el)return;
+  var r=el.getBoundingClientRect(),x=r.left+r.width*(dx||.5),y=r.top+r.height*.55;
+  H$.style.left=x+"px";H$.style.top=y+"px";H$.style.opacity=1;rip.style.left=x+"px";rip.style.top=y+"px";
+}
+async function tap(q,id,dx){
+  var el=typeof q==="string"?document.querySelector(q):q;
+  point(el,dx);await wait(750,id);
+  H$.classList.add("down");rip.className="";void rip.offsetWidth;rip.className="go";
+  await wait(220,id);H$.classList.remove("down");
+}
+var DEMO={
+  answer:async function(id){
+    blank();await wait(500,id);var n=ord[0],T='#qs .q:nth-child(1) ';
+    await tap(T+'.tf',id);op=n;render();await tap(T+'.b[data-v="T"]',id);sel[n]="T";op=-1;render();point(document.querySelector(T+'.tf'));await wait(1400,id);
+    await tap(T+'.tf',id);op=n;render();await tap(T+'.b[data-v="F"]',id);sel[n]="F";op=-1;render();await wait(1500,id);
+  },
+  zoom:async function(id){
+    await tap($("paper"),id);await wait(500,id);
+    H$.style.opacity=1;P.style.transformOrigin="30% 15%";P.style.transition="transform .9s ease";P.style.transform="scale(1.35)";
+    H$.style.left=(parseFloat(H$.style.left)+90)+"px";H$.style.top=(parseFloat(H$.style.top)+90)+"px";
+    await wait(1600,id);P.style.transform="";H$.style.left=(parseFloat(H$.style.left)-90)+"px";H$.style.top=(parseFloat(H$.style.top)-90)+"px";
+    await wait(1400,id);P.style.transition="";
+  },
+  padBtn:async function(id){
+    await wait(400,id);await tap("#pmb",id);setPm(true);place();await wait(1700,id);
+    await tap("#pmb",id);setPm(false);place();await wait(1000,id);
+  },
+  write:async function(id){
+    blank();await wait(400,id);var keys=["T","F","T"];
+    for(var p=0;p<3;p++){var q='#rows input[data-p="'+p+'"]';await tap(q,id);sel[ord[p]]=keys[p];redraw();point(document.querySelector(q));await wait(600,id);}
+    await wait(1400,id);
+  },
+  slide:async function(id){
+    pad.style.transition="transform .45s ease";
+    await wait(400,id);await tap("#tab",id);pad.classList.add("shut");$("tab").textContent="‹";
+    await wait(600,id);place();point($("tab"));await wait(1100,id);
+    await tap("#tab",id);pad.classList.remove("shut");$("tab").textContent="›";
+    await wait(600,id);place();point($("tab"));await wait(900,id);
+  },
+  math:async function(id){
+    var m=mathOn;await wait(400,id);await tap("#mt",id);mathOn=!m;redraw();await wait(1800,id);
+    await tap("#mt",id);mathOn=m;redraw();await wait(1200,id);
+  },
+  txt:async function(id){
+    var b=big;await wait(400,id);await tap("#fz",id);big=!b;redraw();await wait(1800,id);
+    await tap("#fz",id);big=b;redraw();await wait(1200,id);
+  },
+  fresh:async function(id){
+    sample();await wait(900,id);await tap("#sh",id);ord=ord.slice().reverse();redraw();await wait(2200,id);
+  },
+  check:async function(id){
+    sample();await wait(900,id);await tap("#ak",id);chk=true;redraw();await wait(2800,id);
+  },
+  again:async function(id){
+    sample();chk=true;redraw();await wait(700,id);
+    await tap("#qs .q:nth-child(3) .n",id);nudge();await wait(1800,id);
+    await tap("#ak",id);sel={};chk=false;redraw();await wait(1500,id);
+  },
+  help:async function(id){await wait(300,id);await tap("#help",id);await wait(1300,id);}
+};
+async function startDemo(name){
+  if(!name)return;
+  snap=takeSnap();var s=snap,id=run,want=pm;
+  for(;;){
+    await DEMO[name](id);
+    if(id!==run)return;
+    H$.style.opacity=0;putSnap(s);if(pm!==want)setPm(want);
+    await wait(500,id);
+  }
+}
+function show(i){
+  stopDemo();ti=i;var st=STEPS[i];
+  var want=st.pm===undefined?saved.pm:st.pm;if(pm!==want)setPm(want);
+  if(want){pad.classList.remove("shut");$("tab").textContent="›";}
+  $("tc").textContent="Step "+(i+1)+" of "+STEPS.length;$("th").textContent=st.h;$("tx").textContent=st.x;card.classList.toggle("hi",i===0);
+  if(i===0){
+    var A=' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"';
+    $("th").insertAdjacentHTML("afterbegin",'<svg class="cap"'+A+'><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V17c3 2.7 9 2.7 12 0v-5.500M22 9v6"/></svg>');
+    $("tx").insertAdjacentHTML("beforeend",' <svg class="spk"'+A+'><path d="M12 3l2.200 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/></svg>');
+  }
+  $("tback").style.visibility=i?"visible":"hidden";$("tnext").textContent=i===STEPS.length-1?"Done":"Next";
+  window.scrollTo(0,0);place();startDemo(st.d);
+}
+function startTour(){
+  if(ti>=0)return;
+  saved={pm:pm,shut:pad.classList.contains("shut"),y:window.scrollY};
+  document.body.classList.add("touring");tour.classList.add("show");show(0);$("tnext").focus({preventScroll:true});
+}
+function endTour(){
+  if(ti<0)return;
+  stopDemo();ti=-1;tour.classList.remove("show");
+  if(pm!==saved.pm)setPm(saved.pm);
+  if(saved.pm){pad.classList.toggle("shut",saved.shut);document.body.classList.toggle("padshut",saved.shut);$("tab").textContent=saved.shut?"‹":"›";}
+  window.scrollTo(0,saved.y);
+  setTimeout(function(){document.body.classList.remove("touring");},50);
+  try{localStorage.setItem("tourDone2tf","1");}catch(e){}
+}
+$("help").onclick=startTour;
+$("tnext").onclick=function(){if(ti===STEPS.length-1)endTour();else show(ti+1);};
+$("tback").onclick=function(){if(ti>0)show(ti-1);};
+$("tskip").onclick=endTour;
+document.addEventListener("keydown",function(e){if(e.key==="Escape")endTour();});
+tour.addEventListener("touchmove",function(e){if(!e.target.closest("#card")&&e.touches.length<2)e.preventDefault();},{passive:false});
+var curHint=null,HSVG='<svg viewBox="0 0 48 56"><path d="M13 5c0-5 8-5 8 0v18c1-3 7-3 7 1c1-3 7-2 7 2c1-2.500 7-2 7 2v10c0 10-6 16-15 16h-3c-6 0-9-3-13-9L5 35c-3-5 2-9 6-5l2 3z" fill="#fff" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/><path d="M21 23v9M28 25v7M35 27v6" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/></svg>';
+function pointHint(id,text){
+  if(curHint)curHint();
+  var de=document.documentElement,btn=$(id),h=document.createElement("div");
+  h.className="hint";h.style.left="0px";h.innerHTML=HSVG+'<span class="n"><span></span><button type="button" aria-label="Close">\u00d7</button></span>';
+  h.querySelector(".n span").textContent=text;
+  var r=btn.getBoundingClientRect(),W=de.clientWidth,cx=r.left+r.width/2;
+  h.style.top=(r.bottom+2)+"px";document.body.appendChild(h);btn.classList.add("glow");
+  var w=h.offsetWidth,l=Math.max(8,Math.min(W-8-w,cx-w/2));
+  h.style.left=l+"px";h.querySelector("svg").style.marginLeft=Math.max(0,Math.min(w-36,cx-l-13))+"px";
+  var last=0,t;
+  function hide(){clearTimeout(t);if(h.parentNode)h.parentNode.removeChild(h);btn.classList.remove("glow");document.removeEventListener("pointerdown",tp,true);if(curHint===hide)curHint=null;}
+  function tp(e){
+    var now=Date.now();
+    if(e.target.closest&&e.target.closest(".hint button")){return;}
+    if(e.target.closest&&e.target.closest("#"+id)){hide();return;}
+    if(now-last<450){hide();return;}
+    last=now;
+  }
+  h.querySelector("button").onclick=hide;
+  t=setTimeout(hide,9000);document.addEventListener("pointerdown",tp,true);curHint=hide;
+}
+var REM={sh:{n:3,t:"Tap Shuffle to mix the questions"},pmb:{n:2,t:"Tap Yellow pad to write answers on a pad"},mt:{n:3,t:"Tap Math to change how formulas look"},fz:{n:4,t:"Tap Txt for bigger text"},help:{n:1,t:"Tap ? to replay the tutorial"}},taps={};
+try{taps=JSON.parse(localStorage.getItem("remTaps")||"{}")||{};}catch(e){taps={};}
+function remOk(id){return (taps[id]||0)<REM[id].n;}
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("#tb button");
+  if(!b||!REM[b.id])return;
+  taps[b.id]=(taps[b.id]||0)+1;
+  try{localStorage.setItem("remTaps",JSON.stringify(taps));}catch(x){}
+},true);
+var openDone=false;
+function openHint(){
+  if(openDone||big||!isFs()||!document.documentElement.classList.contains("ph"))return;
+  if(ti>=0)return;
+  var c=0;try{c=+localStorage.getItem("txtHintOpens")||0;}catch(e){}
+  if(c>=14){openDone=true;return;}
+  openDone=true;try{localStorage.setItem("txtHintOpens",String(c+1));}catch(e){}
+  pointHint("fz","Tap Txt \u2191 for bigger text");
+}
+function remTick(){
+  if(ti<0&&!curHint&&!document.hidden){
+    var ids=Object.keys(REM).filter(function(id){return remOk(id)&&!(id==="fz"&&(big||!isFs()))&&!(id==="pmb"&&pm);});
+    if(ids.length){var id=ids[Math.floor(Math.random()*ids.length)];pointHint(id,REM[id].t);}
+  }
+  setTimeout(remTick,60000+Math.random()*150000);
+}
+function startRem(){setTimeout(remTick,60000+Math.random()*150000);}
+function replace(){place();setTimeout(place,350);if(isFs())setTimeout(openHint,700);}
+window.addEventListener("resize",replace);
+window.addEventListener("scroll",place,{passive:true});
+document.addEventListener("fullscreenchange",replace);
+document.addEventListener("webkitfullscreenchange",replace);
+if(Math.min(screen.width,screen.height)<600)document.documentElement.classList.add("ph");
+textSize();fit();render();
+var seen=false;try{seen=localStorage.getItem("tourDone2tf")==="1"}catch(e){}
+if(!seen)(document.fonts?document.fonts.ready:Promise.resolve()).then(startTour);
+startRem();
+
+;document.getElementById("home").onclick=function(){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){try{location.hash="";}catch(x){}}location.reload();};
+function saveScore(){var s=0,a=0;D.forEach(function(x,n){if(sel[n]){a++;if(sel[n]===x.a)s++;}});
+  if(!a)return;
+  try{var o=JSON.parse(localStorage.getItem("csamScores")||"{}")||{},r=o["tf"]||{n:0,best:0},p=Math.round(s/D.length*100);
+    r.s=s;r.t=D.length;r.last=p;r.best=Math.max(r.best||0,p);r.n=(r.n||0)+1;r.d=Date.now();o["tf"]=r;
+    localStorage.setItem("csamScores",JSON.stringify(o));}catch(e){}
+}</script>
+<script>(function(){
+var T=function(id){return document.getElementById(id).textContent;};
+var TITLES={home:"CSAM Final Exam Reviewer",ode:"CSAM 211 Test Paper",tf:"Final Exam Reviewer \u2013 True or False"};
+var st=null;
+function mount(k){
+  if(st)st.parentNode.removeChild(st);
+  st=document.createElement("style");st.textContent=T("c-"+k);document.head.appendChild(st);
+  document.getElementById("app").innerHTML=T("b-"+k);
+  document.title=TITLES[k];
+  var s=document.createElement("script");s.textContent=T("j-"+k);document.body.appendChild(s);
+  window.scrollTo(0,0);
+}
+window.__launch=function(k){
+  try{history.pushState(null,"","#"+k);}catch(e){try{location.hash="#"+k;}catch(x){}}
+  if(location.hash==="#"+k)location.reload();else mount(k);
+};
+window.addEventListener("popstate",function(){location.reload();});
+var h=location.hash.slice(1);
+mount(h==="ode"||h==="tf"?h:"home");
+})();</script>
+</body></html>
