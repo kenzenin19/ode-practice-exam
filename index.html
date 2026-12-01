@@ -816,7 +816,7 @@ function saveScore(){var s=0,a=0;D.forEach(function(x,n){if(sel[n]!==undefined){
   if(!a){toast("Answer at least one question to record an attempt");return;}
   try{var o=JSON.parse(localStorage.getItem("csamScores")||"{}")||{},r=o["ode"]||{n:0,best:0},p=Math.round(s/D.length*100);
     if(r.sum===undefined)r.sum=(r.last||0)*(r.n||0);r.sum+=p;r.s=s;r.t=D.length;r.last=p;r.best=Math.max(r.best||0,p);r.n=(r.n||0)+1;r.d=Date.now();o["ode"]=r;
-    localStorage.setItem("csamScores",JSON.stringify(o));toast("Attempt recorded");}catch(e){}
+    localStorage.setItem("csamScores",JSON.stringify(o));}catch(e){}
 }
 function toast(m){
   var t=document.getElementById("toast");
@@ -1395,7 +1395,7 @@ function saveScore(){var s=0,a=0;D.forEach(function(x,n){if(sel[n]){a++;if(sel[n
   if(!a){toast("Answer at least one question to record an attempt");return;}
   try{var o=JSON.parse(localStorage.getItem("csamScores")||"{}")||{},r=o["tf"]||{n:0,best:0},p=Math.round(s/D.length*100);
     if(r.sum===undefined)r.sum=(r.last||0)*(r.n||0);r.sum+=p;r.s=s;r.t=D.length;r.last=p;r.best=Math.max(r.best||0,p);r.n=(r.n||0)+1;r.d=Date.now();o["tf"]=r;
-    localStorage.setItem("csamScores",JSON.stringify(o));toast("Attempt recorded");}catch(e){}
+    localStorage.setItem("csamScores",JSON.stringify(o));}catch(e){}
 }
 function toast(m){
   var t=document.getElementById("toast");
