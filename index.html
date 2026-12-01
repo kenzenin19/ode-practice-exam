@@ -867,6 +867,31 @@ h1{font-size:17pt;margin:0;text-align:center}
 .scw{display:none;position:absolute;right:6mm;top:5mm;width:34mm;height:28mm;font:700 40px/1 "Segoe Print","Bradley Hand",cursive;color:#ee625b;transform:rotate(-3deg);pointer-events:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}.scw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#ee625b;stroke-width:3.2;stroke-linecap:round;vector-effect:non-scaling-stroke}.scw path{vector-effect:non-scaling-stroke}.scw .sn{position:absolute;left:21%;top:12%}.scw .sd{position:absolute;right:27%;bottom:14%}
 .scw{width:36mm;height:30mm;font:700 44px/1 Caveat,"Segoe Print","Bradley Hand",cursive}
 #res{display:none}
+#trb.on{background:var(--bt);color:var(--bf)}
+#tpad{position:fixed;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + var(--tbh,52px));width:min(50vw,252px);background:#fff;box-shadow:-3px 0 10px #0004;z-index:4;display:none;flex-direction:column;transition:transform .28s ease}
+body.tm #tpad{display:flex}#tpad.shut{transform:translateX(100%)}
+#ttab{position:absolute;left:-26px;top:38%;width:26px;height:64px;border:0;border-radius:8px 0 0 8px;background:#fff;color:#17306b;font-size:20px;cursor:pointer;box-shadow:-3px 0 6px #0003}
+#tsc{flex:1;overflow-y:auto;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom,0px);-webkit-overflow-scrolling:touch}
+#tw{font:12.5pt/1.35 "Times New Roman",Times,Georgia,serif;color:#111;padding:.5em 0 1em}
+#tpad.big #tw{font-size:15pt}
+#tw h3{margin:0 .5em;font-size:1.35em;line-height:1.15}
+#tw .ts{margin:.2em .5em .6em;padding-bottom:.5em;border-bottom:1px solid #ccc;font-style:italic;color:#666;font-size:.85em}
+#tw .tr{padding:.3em .6em .4em}#tw .tr:nth-child(odd){background:#f5f5f5}
+#tw .th{display:flex;align-items:center;justify-content:space-between;gap:.4em}
+#tw .tk{display:inline-block;background:#fde068;border-radius:.2em;padding:.05em .4em .12em;font-weight:700;font-size:1em;line-height:1.3}
+#tw .tg{display:flex;align-items:center;gap:.45em;min-width:0}#tw .tx{font-size:.75em;color:#555;font-style:italic;white-space:nowrap}
+#tw .tq{display:none;color:#555;font-size:1em;white-space:nowrap}#tw.sq .tq{display:inline}
+#tw .tqb{display:inline-flex;align-items:center;gap:.45em;margin:.1em .6em .7em;font:700 .9em system-ui,sans-serif;padding:.55em 1.1em;border:0;border-radius:.6em;background:#1d6fe8;color:#fff;box-shadow:0 .15em 0 #0b3f94;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .08s,box-shadow .08s,background .15s}
+#tw .tqb svg{width:1.2em;height:1.2em;flex:none}
+#tw .tqb:active{transform:translateY(.12em);box-shadow:0 .03em 0 #0b3f94}
+@media (hover:hover){#tw .tqb:hover{background:#1a5fc4}}
+#tw.sq .tqb{background:#fff;color:#1d6fe8;box-shadow:inset 0 0 0 .13em #1d6fe8,0 .15em 0 #0b3f94}
+#tw .tn{margin-top:.3em;border-left:.15em solid #a52a2a;padding:.05em 0 .05em .5em;color:#b3282a;font-size:.9em;line-height:1.3}
+#tw .tn div+div{margin-top:.5em}
+#tw .tf2{margin:.8em .6em 0;font-style:italic;color:#666;font-size:.85em}
+@media (min-width:700px){html.ph #tpad{width:288px}html.ph #ttab{left:-48px;width:48px;height:110px;font-size:38px}}
+@media print{#tpad{display:none!important}}
+body.touring #tpad{transition:none}
 #pad{position:fixed;right:0;bottom:0;top:calc(env(safe-area-inset-top,0px) + var(--tbh,52px));width:min(34vw,150px);background:#f7cf4a;box-shadow:-3px 0 10px #0004;z-index:4;display:none;flex-direction:column;transition:transform .28s ease;color:#2a1f00}
 body.pm #pad{display:flex}#pad.shut{transform:translateX(100%)}
 #tab{position:absolute;left:-26px;top:38%;width:26px;height:64px;border:0;border-radius:8px 0 0 8px;background:#f7cf4a;color:#5a4300;font-size:20px;cursor:pointer;box-shadow:-3px 0 6px #0003}
@@ -948,7 +973,7 @@ html.ph #card.hi p{font-size:34px}
 @keyframes hb{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 #tb button.glow{outline:2px solid var(--fg);outline-offset:3px}
 </script>
-<script type="text/x-tpl" id="b-tf"><div id="tb"><button id="home" aria-label="Back to home" title="Home"><svg viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8H2M5 4.5L1.5 8 5 11.5"/><path d="M16 8l8-6.5L32 8M18.5 7v7h4v-4.5h3V14h4V7"/></svg></button><button id="sh">↻ Shuffle</button><button id="pmb">Pad</button><button id="mt">Math: On</button><button id="fz" aria-label="Make text bigger">Txt<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="help" aria-label="Show tutorial" title="Show tutorial">?</button><button id="ak">Check answers</button></div>
+<script type="text/x-tpl" id="b-tf"><div id="tb"><button id="home" aria-label="Back to home" title="Home"><svg viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8H2M5 4.5L1.5 8 5 11.5"/><path d="M16 8l8-6.5L32 8M18.5 7v7h4v-4.5h3V14h4V7"/></svg></button><button id="sh">↻ Shuffle</button><button id="pmb">Pad</button><button id="trb">True Key</button><button id="mt">Math: On</button><button id="fz" aria-label="Make text bigger">Txt<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M8 14V2M3 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="help" aria-label="Show tutorial" title="Show tutorial">?</button><button id="ak">Check answers</button></div>
 <div id="wrap"><div class="paper" id="paper">
 <h1>CSAM 212 — Discrete Structure 2</h1>
 <div class="sub">Final Examination Reviewer · True or False · Q1–50<br>For practice purposes only. This is not the actual exam.</div>
@@ -957,6 +982,7 @@ html.ph #card.hi p{font-size:34px}
 <div id="qs"></div>
 </div></div>
 <aside id="pad" class="shut"><button id="tab" aria-label="Slide pad in or out">›</button><div class="phd">Answers</div><div id="rows"></div></aside>
+<aside id="tpad" class="shut"><button id="ttab" aria-label="Slide True Key in or out">‹</button><div id="tsc"><div id="tw"></div></div></aside>
 <div id="tour" role="dialog" aria-modal="true" aria-labelledby="th"><div id="spot"></div><div id="rip"></div><svg id="hand" viewBox="0 0 48 56" aria-hidden="true"><path d="M13 5c0-5 8-5 8 0v18c1-3 7-3 7 1c1-3 7-2 7 2c1-2.500 7-2 7 2v10c0 10-6 16-15 16h-3c-6 0-9-3-13-9L5 35c-3-5 2-9 6-5l2 3z" fill="#fff" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/><path d="M21 23v9M28 25v7M35 27v6" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/></svg><div id="card"><small id="tc"></small><h2 id="th"></h2><p id="tx"></p><div class="tn"><button id="tskip">Skip</button><button id="tback">Back</button><button id="tnext">Next</button></div></div></div>
 </script>
 <script type="text/x-tpl" id="j-tf">
@@ -1013,7 +1039,7 @@ function render(){
  document.getElementById("pmb").classList.toggle("on",pm);
  document.getElementById("mt").textContent="Math: "+(mathOn?"On":"Off");
  document.getElementById("it").innerHTML=pm?"Write <b>T</b> (TRUE) or <b>F</b> (FALSE) beside each number on the yellow pad.":"Tap the blank before each number, then choose <b>T</b> if the statement is TRUE or <b>F</b> if it is FALSE. Tap your answer to change it.";
- renderPad();sizePad();ready();
+ renderPad();renderTrues();sizePad();ready();
 }
 document.getElementById("qs").onclick=function(e){
  if(chk){nudge();return}var t=e.target.closest(".tf");if(!t)return;
@@ -1040,8 +1066,41 @@ function renderPad(){var h="";
 rows.addEventListener("input",function(e){var t=e.target,p=+t.dataset.p,n=ord[p],v=t.value.toUpperCase().replace(/[^TF]/g,"").slice(-1);t.value=v;
  if(v){sel[n]=v;var nx=rows.querySelector('input[data-p="'+(p+1)+'"]');if(nx)nx.focus()}else delete sel[n];ready()});
 rows.addEventListener("focusin",function(e){if(e.target.select)e.target.select()});
-document.getElementById("pmb").onclick=function(){pm=!pm;op=-1;if(pm){pad.classList.remove("shut");tab.textContent="›"}render()};
+document.getElementById("pmb").onclick=function(){pm=!pm;op=-1;if(pm){if(tm)setTm(false);pad.classList.remove("shut");tab.textContent="›"}render()};
 tab.onclick=function(){this.textContent=pad.classList.toggle("shut")?"‹":"›"};
+
+var TR=[["Bayes’",[16],[[37,"P(B|A) isn’t the posterior; P(A|B) is."]],"probability"],
+["characteristic",[9,33],[[26,"k₁(r)ⁿ + k₂(r)ⁿ is for two roots, not one."]]],
+["conditional",[25]],
+["expected",[6,34],[[18,"E(x) = np isn’t the general formula."]]],
+["experiment",[19]],["Fibonacci",[11]],
+["formula",[39],[[44,"X and Y need NOT be independent."]],"P(B)"],
+["Frequency",[12]],["graph",[28,43]],["graphs",[15]],["likelihood",[40]],["linear",[5]],["order",[38]],
+["recurrence",[48],[[8,"Has a constant (+1), so not homogeneous."],[21,"A product, so not linear."]],"k < n"],
+["Recursion",[22]],["Sibling",[30]],["solve",[2]],["spanning",[4]],["sum",[50]],["tree",[29]]];
+var showQ=false;
+document.getElementById("tw").addEventListener("click",function(e){if(e.target.closest(".tqb")){showQ=!showQ;renderTrues();}});
+function renderTrues(){
+ var el=document.getElementById("tw");if(!el)return;
+ el.classList.toggle("sq",showQ);
+ function pos(q){return ord.indexOf(q-1)+1}
+ var h='<h3>True Statements – Start Words</h3><div class="ts">Note: Memorize all true statements and all will follow (remaining is false).</div><button type="button" class="tqb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3"/></svg>'+(showQ?'Hide Q#':'Show Q#')+'</button>';
+ TR.forEach(function(r,i){
+  var qs=r[1].map(pos).sort(function(a,b){return a-b});
+  h+='<div class="tr"><div class="th"><span class="tg"><span class="tk">'+esc(r[0])+'</span>'+(r[3]?'<span class="tx">'+esc(r[3])+'</span>':'')+'</span><span class="tq">Q'+qs.join(", ")+'</span></div>';
+  if(r[2]){var ns=r[2].map(function(n){return [pos(n[0]),n[1]]}).sort(function(a,b){return a[0]-b[0]});
+   h+='<div class="tn">'+ns.map(function(n){return '<div>Q'+n[0]+' (False): '+esc(n[1])+'</div>'}).join("")+'</div>';}
+  h+='</div>';});
+ h+='<div class="tf2">Red notes = false statements that start with the same word (almost the same).</div>';
+ el.innerHTML=h;
+}
+var tp=document.getElementById("tpad"),ttab=document.getElementById("ttab"),trb=document.getElementById("trb");
+var tm=false;
+function setTr(o){tp.classList.toggle("shut",!o);ttab.textContent=o?"›":"‹";if(o&&pm){pad.classList.add("shut");tab.textContent="‹";}}
+function setTm(v){tm=v;document.body.classList.toggle("tm",v);trb.classList.toggle("on",v);if(v){setTr(true);}else{tp.classList.add("shut");if(pm){pad.classList.remove("shut");tab.textContent="›";}}}
+trb.onclick=function(){setTm(!tm)};
+ttab.onclick=function(){setTr(tp.classList.contains("shut"))};
+tab.addEventListener("click",function(){if(!pad.classList.contains("shut"))setTr(false)});
 document.getElementById("mt").onclick=function(){mathOn=!mathOn;try{localStorage.setItem("mathOn",mathOn?"1":"0");}catch(e){}render()};
 var P=document.getElementById("wrap"),big=false;
 try{big=localStorage.getItem("bigText")==="1";}catch(e){}
@@ -1064,7 +1123,7 @@ function fit(){P.style.zoom=baseZoom()*(isFs()?uz:1);var z=isFs()&&uz>1;P.style.
 var pinch=null;
 function gap(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);}
 document.addEventListener("touchstart",function(e){
-  if(isFs()&&e.touches.length===2&&!e.target.closest("#pad,#tb"))pinch={d:gap(e.touches),z:uz};
+  if(isFs()&&e.touches.length===2&&!e.target.closest("#pad,#tpad,#tb"))pinch={d:gap(e.touches),z:uz};
 },{passive:true});
 document.addEventListener("touchmove",function(e){
   if(!pinch||e.touches.length!==2)return;
@@ -1085,7 +1144,7 @@ document.addEventListener("click",function(){
   if(!f)return;
   try{var r=f.call(el);if(r&&r.catch)r.catch(function(){});}catch(e){}
 },true);
-function textSize(){document.getElementById("paper").classList.toggle("big",big);var b=$("fz");b.querySelector("path").setAttribute("d",big?"M8 2v12M3 9l5 5 5-5":"M8 14V2M3 7l5-5 5 5");b.setAttribute("aria-label",big?"Make text smaller":"Make text bigger");b.classList.toggle("on",big)}
+function textSize(){document.getElementById("paper").classList.toggle("big",big);var tpe=document.getElementById("tpad");if(tpe)tpe.classList.toggle("big",big);var b=$("fz");b.querySelector("path").setAttribute("d",big?"M8 2v12M3 9l5 5 5-5":"M8 14V2M3 7l5-5 5 5");b.setAttribute("aria-label",big?"Make text smaller":"Make text bigger");b.classList.toggle("on",big)}
 function tabs(){render()}
 rows.addEventListener("click",function(e){if(chk&&e.target.closest(".rw"))nudge()});
 window.addEventListener("resize",function(){fit();sizePad()});
@@ -1096,6 +1155,7 @@ var STEPS=[
  {t:"#pmb",pm:false,h:"Yellow pad",d:"padBtn",x:"Prefer to write your answers on a separate sheet? This button turns the yellow pad on and off."},
  {t:"#pad",pm:true,h:"Write on the pad",d:"write",x:"Type T or F beside each number. It moves to the next line for you. Scroll the pad to reach all 50."},
  {t:"#tab",pm:true,h:"Slide the pad",d:"slide",x:"Use this yellow tab to slide the pad away so you can read, then slide it back."},
+ {t:"#trb",pm:false,h:"True Key",d:"trues",x:"Opens a key of the start word of every true statement, with red notes for the false look-alikes. Scroll it, tap Show Q# for the question numbers (they follow your shuffle), and slide it away with the little tab."},
  {t:"#mt",h:"Math display",d:"math",x:"Math: On shows formulas in textbook style. Turn it off to see them as plain text."},
  {t:"#fz",h:"Text size",d:"txt",x:"Txt with an up arrow makes the questions bigger. Txt with a down arrow brings them back to normal. Your answers stay."},
  {t:"#sh",h:"Shuffle",d:"fresh",x:"Mixes up the order of the questions. Your answers stay with their questions."},
@@ -1113,6 +1173,7 @@ function place(){
   if(ti<0)return;
   card.style.cssText="";
   if(STEPS[ti].t==="#pad"){card.style.left="12px";card.style.transform="none";card.style.width=Math.min(640,pad.getBoundingClientRect().left-24)+"px";if(document.documentElement.clientWidth<700)card.style.width=Math.min(360,pad.getBoundingClientRect().left-24)+"px";}
+  if(STEPS[ti].d==="trues"){var W0=document.documentElement.clientWidth,pw=document.documentElement.classList.contains("ph")?288:Math.min(W0*.5,252);card.style.left="12px";card.style.transform="none";card.style.width=Math.max(220,Math.min(640,W0-pw-24))+"px";}
   var st=STEPS[ti],el=st.t&&document.querySelector(st.t),W=document.documentElement.clientWidth,H=window.innerHeight,B=100,c=card.style;
   spot.classList.toggle("soft",!!st.d&&st.d!=="answer");
   if(!el){spot.style.cssText="left:50%;top:50%;width:0;height:0;border:0";c.top=(st.d?Math.max(12,H-card.offsetHeight-B):Math.max(12,(H-card.offsetHeight)/2))+"px";return;}
@@ -1134,7 +1195,7 @@ function sample(){blank();for(var p=0;p<3;p++){var n=ord[p];sel[n]=p===1?(D[n].a
 function stopDemo(){
   run++;H$.style.opacity=0;rip.className="";P.style.transform="";pad.style.transition="";
   clearTimeout(nt);$("ak").classList.remove("nudge");
-  if(snap){var s=snap;snap=null;putSnap(s);}
+  if(tm)setTm(false);showQ=false;if(snap){var s=snap;snap=null;putSnap(s);}else renderTrues();
 }
 function wait(ms,id){return new Promise(function(ok){setTimeout(function(){if(id===run)ok();},ms);});}
 function point(el,dx){
@@ -1176,6 +1237,17 @@ var DEMO={
     await wait(600,id);place();point($("tab"));await wait(1100,id);
     await tap("#tab",id);pad.classList.remove("shut");$("tab").textContent="›";
     await wait(600,id);place();point($("tab"));await wait(900,id);
+  },
+  trues:async function(id){
+    var sc=$("tsc");sc.scrollTop=0;
+    await wait(400,id);await tap("#trb",id);setTm(true);place();await wait(1400,id);
+    sc.scrollTo({top:320,behavior:"smooth"});await wait(1500,id);sc.scrollTo({top:0,behavior:"smooth"});await wait(1100,id);
+    await tap(".tqb",id);showQ=true;renderTrues();await wait(1600,id);
+    await tap("#sh",id);ord=ord.slice().reverse();redraw();await wait(2200,id);
+    await tap(".tqb",id);showQ=false;renderTrues();await wait(900,id);
+    await tap("#ttab",id);setTr(false);await wait(700,id);place();point($("ttab"));await wait(1100,id);
+    await tap("#ttab",id);setTr(true);await wait(700,id);place();point($("ttab"));await wait(1000,id);
+    await tap("#trb",id);setTm(false);place();await wait(1000,id);
   },
   math:async function(id){
     var m=mathOn;await wait(400,id);await tap("#mt",id);mathOn=!m;redraw();await wait(1800,id);
@@ -1281,7 +1353,7 @@ function pointHint(id,text,ms,stay,onX){
   h.querySelector("button").onclick=function(){hide();if(onX)onX();};
   t=setTimeout(hide,ms||9000);document.addEventListener("pointerdown",tp,true);curHint=hide;
 }
-var REM={sh:{n:3,t:"Tap Shuffle to mix the questions"},pmb:{n:2,t:"Tap Pad to write answers on a yellow pad"},mt:{n:3,t:"Tap Math to change how formulas look"},fz:{n:4,t:"Tap Txt for bigger text"},help:{n:1,t:"Tap ? to replay the tutorial"}},taps={};
+var REM={sh:{n:3,t:"Tap Shuffle to mix the questions"},pmb:{n:2,t:"Tap Pad to write answers on a yellow pad"},trb:{n:2,t:"Tap True Key to see the true-statement start words"},mt:{n:3,t:"Tap Math to change how formulas look"},fz:{n:4,t:"Tap Txt for bigger text"},help:{n:1,t:"Tap ? to replay the tutorial"}},taps={};
 try{taps=JSON.parse(localStorage.getItem("remTaps")||"{}")||{};}catch(e){taps={};}
 function remOk(id){return (taps[id]||0)<REM[id].n;}
 document.addEventListener("click",function(e){
