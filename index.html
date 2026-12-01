@@ -691,7 +691,25 @@ function endTour(){
   window.scrollTo(0,saved.y);
   setTimeout(function(){document.body.classList.remove("touring");},50);
   try{localStorage.setItem("tourDone2","1");}catch(e){}
+  setTimeout(tourHint,600);
 }
+function tourHint(){
+  tipSet("txtTipUntil",Date.now()+300000);tipSet("txtTipOff",0);if(curHint)curHint();tipSync();
+}
+var tipMem={},tipHide=null,tipAt="";
+function tipGet(k){if(k in tipMem)return tipMem[k];try{return +localStorage.getItem(k)||0;}catch(e){return 0;}}
+function tipSet(k,v){tipMem[k]=v;try{localStorage.setItem(k,String(v));}catch(e){}}
+function tipLive(){return tipGet("txtTipUntil")>Date.now();}
+function tipSync(){
+  var on=!!tipHide&&curHint===tipHide,b=$("fz"),r=b.getBoundingClientRect(),at=[r.left,r.bottom,document.documentElement.clientWidth].map(Math.round).join();
+  var want=tipLive()&&!tipGet("txtTipOff")&&ti<0&&!big&&r.width>0&&document.documentElement.classList.contains("ph");
+  if(on&&(!want||at!==tipAt)){tipHide();on=false;}
+  if(want&&!on&&!curHint){
+    pointHint("fz","Tap Txt \u2191 for bigger text",tipGet("txtTipUntil")-Date.now(),true,function(){tipSet("txtTipOff",1);});
+    tipHide=curHint;tipAt=at;
+  }
+}
+setInterval(tipSync,500);
 $("help").onclick=startTour;
 $("tnext").onclick=function(){if(ti===STEPS.length-1)endTour();else show(ti+1);};
 $("tback").onclick=function(){if(ti>0)show(ti-1);};
@@ -699,7 +717,7 @@ $("tskip").onclick=endTour;
 document.addEventListener("keydown",function(e){if(e.key==="Escape")endTour();});
 tour.addEventListener("touchmove",function(e){if(!e.target.closest("#card")&&e.touches.length<2)e.preventDefault();},{passive:false});
 var curHint=null,HSVG='<svg viewBox="0 0 48 56"><path d="M13 5c0-5 8-5 8 0v18c1-3 7-3 7 1c1-3 7-2 7 2c1-2.500 7-2 7 2v10c0 10-6 16-15 16h-3c-6 0-9-3-13-9L5 35c-3-5 2-9 6-5l2 3z" fill="#fff" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/><path d="M21 23v9M28 25v7M35 27v6" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/></svg>';
-function pointHint(id,text){
+function pointHint(id,text,ms,stay,onX){
   if(curHint)curHint();
   var de=document.documentElement,btn=$(id),h=document.createElement("div");
   h.className="hint";h.style.left="0px";h.innerHTML=HSVG+'<span class="n"><span></span><button type="button" aria-label="Close">\u00d7</button></span>';
@@ -714,11 +732,11 @@ function pointHint(id,text){
     var now=Date.now();
     if(e.target.closest&&e.target.closest(".hint button")){return;}
     if(e.target.closest&&e.target.closest("#"+id)){hide();return;}
-    if(now-last<450){hide();return;}
+    if(!stay&&now-last<450){hide();return;}
     last=now;
   }
-  h.querySelector("button").onclick=hide;
-  t=setTimeout(hide,9000);document.addEventListener("pointerdown",tp,true);curHint=hide;
+  h.querySelector("button").onclick=function(){hide();if(onX)onX();};
+  t=setTimeout(hide,ms||9000);document.addEventListener("pointerdown",tp,true);curHint=hide;
 }
 var REM={nv:{n:3,t:"Tap Shuffle to mix the numbers"},pmb:{n:2,t:"Tap Pad to write answers on a yellow pad"},mt:{n:3,t:"Tap Math to change how equations look"},fz:{n:4,t:"Tap Txt for bigger text"},help:{n:1,t:"Tap ? to replay the tutorial"}},taps={};
 try{taps=JSON.parse(localStorage.getItem("remTaps")||"{}")||{};}catch(e){taps={};}
@@ -732,7 +750,7 @@ document.addEventListener("click",function(e){
 var openDone=false;
 function openHint(){
   if(openDone||big||!isFs()||!document.documentElement.classList.contains("ph"))return;
-  if(ti>=0)return;
+  if(ti>=0||curHint||tipLive())return;
   var c=0;try{c=+localStorage.getItem("txtHintOpens")||0;}catch(e){}
   if(c>=14){openDone=true;return;}
   openDone=true;try{localStorage.setItem("txtHintOpens",String(c+1));}catch(e){}
@@ -740,7 +758,7 @@ function openHint(){
 }
 function remTick(){
   if(ti<0&&!curHint&&!document.hidden){
-    var ids=Object.keys(REM).filter(function(id){return remOk(id)&&!(id==="fz"&&(big||!isFs()))&&!(id==="pmb"&&pm);});
+    var ids=Object.keys(REM).filter(function(id){return remOk(id)&&!(id==="fz"&&(big||!isFs()||tipLive()))&&!(id==="pmb"&&pm);});
     if(ids.length){var id=ids[Math.floor(Math.random()*ids.length)];pointHint(id,REM[id].t);}
   }
   setTimeout(remTick,60000+Math.random()*150000);
@@ -1210,7 +1228,25 @@ function endTour(){
   window.scrollTo(0,saved.y);
   setTimeout(function(){document.body.classList.remove("touring");},50);
   try{localStorage.setItem("tourDone2tf","1");}catch(e){}
+  setTimeout(tourHint,600);
 }
+function tourHint(){
+  tipSet("txtTipUntil",Date.now()+300000);tipSet("txtTipOff",0);if(curHint)curHint();tipSync();
+}
+var tipMem={},tipHide=null,tipAt="";
+function tipGet(k){if(k in tipMem)return tipMem[k];try{return +localStorage.getItem(k)||0;}catch(e){return 0;}}
+function tipSet(k,v){tipMem[k]=v;try{localStorage.setItem(k,String(v));}catch(e){}}
+function tipLive(){return tipGet("txtTipUntil")>Date.now();}
+function tipSync(){
+  var on=!!tipHide&&curHint===tipHide,b=$("fz"),r=b.getBoundingClientRect(),at=[r.left,r.bottom,document.documentElement.clientWidth].map(Math.round).join();
+  var want=tipLive()&&!tipGet("txtTipOff")&&ti<0&&!big&&r.width>0&&document.documentElement.classList.contains("ph");
+  if(on&&(!want||at!==tipAt)){tipHide();on=false;}
+  if(want&&!on&&!curHint){
+    pointHint("fz","Tap Txt \u2191 for bigger text",tipGet("txtTipUntil")-Date.now(),true,function(){tipSet("txtTipOff",1);});
+    tipHide=curHint;tipAt=at;
+  }
+}
+setInterval(tipSync,500);
 $("help").onclick=startTour;
 $("tnext").onclick=function(){if(ti===STEPS.length-1)endTour();else show(ti+1);};
 $("tback").onclick=function(){if(ti>0)show(ti-1);};
@@ -1218,7 +1254,7 @@ $("tskip").onclick=endTour;
 document.addEventListener("keydown",function(e){if(e.key==="Escape")endTour();});
 tour.addEventListener("touchmove",function(e){if(!e.target.closest("#card")&&e.touches.length<2)e.preventDefault();},{passive:false});
 var curHint=null,HSVG='<svg viewBox="0 0 48 56"><path d="M13 5c0-5 8-5 8 0v18c1-3 7-3 7 1c1-3 7-2 7 2c1-2.500 7-2 7 2v10c0 10-6 16-15 16h-3c-6 0-9-3-13-9L5 35c-3-5 2-9 6-5l2 3z" fill="#fff" stroke="#111" stroke-width="2.6" stroke-linejoin="round"/><path d="M21 23v9M28 25v7M35 27v6" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round"/></svg>';
-function pointHint(id,text){
+function pointHint(id,text,ms,stay,onX){
   if(curHint)curHint();
   var de=document.documentElement,btn=$(id),h=document.createElement("div");
   h.className="hint";h.style.left="0px";h.innerHTML=HSVG+'<span class="n"><span></span><button type="button" aria-label="Close">\u00d7</button></span>';
@@ -1233,11 +1269,11 @@ function pointHint(id,text){
     var now=Date.now();
     if(e.target.closest&&e.target.closest(".hint button")){return;}
     if(e.target.closest&&e.target.closest("#"+id)){hide();return;}
-    if(now-last<450){hide();return;}
+    if(!stay&&now-last<450){hide();return;}
     last=now;
   }
-  h.querySelector("button").onclick=hide;
-  t=setTimeout(hide,9000);document.addEventListener("pointerdown",tp,true);curHint=hide;
+  h.querySelector("button").onclick=function(){hide();if(onX)onX();};
+  t=setTimeout(hide,ms||9000);document.addEventListener("pointerdown",tp,true);curHint=hide;
 }
 var REM={sh:{n:3,t:"Tap Shuffle to mix the questions"},pmb:{n:2,t:"Tap Pad to write answers on a yellow pad"},mt:{n:3,t:"Tap Math to change how formulas look"},fz:{n:4,t:"Tap Txt for bigger text"},help:{n:1,t:"Tap ? to replay the tutorial"}},taps={};
 try{taps=JSON.parse(localStorage.getItem("remTaps")||"{}")||{};}catch(e){taps={};}
@@ -1251,7 +1287,7 @@ document.addEventListener("click",function(e){
 var openDone=false;
 function openHint(){
   if(openDone||big||!isFs()||!document.documentElement.classList.contains("ph"))return;
-  if(ti>=0)return;
+  if(ti>=0||curHint||tipLive())return;
   var c=0;try{c=+localStorage.getItem("txtHintOpens")||0;}catch(e){}
   if(c>=14){openDone=true;return;}
   openDone=true;try{localStorage.setItem("txtHintOpens",String(c+1));}catch(e){}
@@ -1259,7 +1295,7 @@ function openHint(){
 }
 function remTick(){
   if(ti<0&&!curHint&&!document.hidden){
-    var ids=Object.keys(REM).filter(function(id){return remOk(id)&&!(id==="fz"&&(big||!isFs()))&&!(id==="pmb"&&pm);});
+    var ids=Object.keys(REM).filter(function(id){return remOk(id)&&!(id==="fz"&&(big||!isFs()||tipLive()))&&!(id==="pmb"&&pm);});
     if(ids.length){var id=ids[Math.floor(Math.random()*ids.length)];pointHint(id,REM[id].t);}
   }
   setTimeout(remTick,60000+Math.random()*150000);
