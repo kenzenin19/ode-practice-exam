@@ -14,20 +14,26 @@
 #boot p{margin:2cqw 0 0;font-size:5cqw;font-style:italic;color:#444}
 #boot svg{display:block;width:100%;margin-top:3cqw;fill:none;stroke:#111;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #boot .leg{transform-origin:-58px -40px;animation:bstep .5s ease-in-out infinite alternate}
+#boot .mv{animation:bmove 2.4s linear infinite}
+#boot .bob{animation:bbob .51s ease-in-out infinite}
+#boot .wave{stroke-dasharray:1 1;stroke-dashoffset:1;animation:bdraw 2.4s linear infinite}
+@keyframes bmove{0%{transform:translateX(0)}85%,100%{transform:translateX(112px)}}
+@keyframes bbob{0%,100%{transform:translateY(0)}25%{transform:translateY(-3.5px)}75%{transform:translateY(3.5px)}}
+@keyframes bdraw{0%{stroke-dashoffset:1}85%,100%{stroke-dashoffset:0}}
 #boot .leg+.leg{animation-direction:alternate-reverse}
 @keyframes bstep{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
 </style>
 <div class="bp"><h1>Final Examination Reviewer</h1>
 <svg viewBox="0 20 240 145" aria-hidden="true">
-<path d="M95 150 q7 -7 14 0 t14 0 q7 -7 14 0 t14 0 q7 -7 14 0 t14 0 q7 -7 14 0 t14 0" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;0.85;1" dur="2.4s" repeatCount="indefinite"/></path>
-<g><animateMotion path="M95 150 q7 -7 14 0 t14 0 q7 -7 14 0 t14 0 q7 -7 14 0 t14 0 q7 -7 14 0 t14 0" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.85;1" dur="2.4s" repeatCount="indefinite"/>
+<path class="wave" d="M95 150 q7 -7 14 0 t14 0 q7 -7 14 0 t14 0 q7 -7 14 0 t14 0 q7 -7 14 0 t14 0" pathLength="1"/>
+<g transform="translate(95 150)"><g class="mv"><g class="bob">
 <path class="leg" d="M-58 -40L-60 -20L-65 -2h-8"/><path class="leg" d="M-58 -40L-55 -20L-52 -2h8"/>
 <path d="M-53 -81Q-62 -62 -58 -40"/>
 <circle cx="-50" cy="-98" r="16" fill="#fff"/>
 <path d="M-46 -101v1M-38 -101v1M-47 -91q5 4 10 0M-56 -113q2 -9 10 -8"/>
 <path d="M-55 -73L-70 -60L-62 -48M-55 -73L-34 -55L-20 -32"/>
 <path d="M-34 -54L-8 -14" stroke="#1d6fe8" stroke-width="8"/><path d="M-11 -12L0 0L-5 -16Z" fill="#111" stroke-width="2"/>
-</g></svg>
+</g></g></g></svg>
 <p>Preparing your test paper&hellip;</p></div></div>
 <script>(function(){
 var b=document.getElementById("boot"),back=false;
@@ -1418,7 +1424,6 @@ window.__goHome=function(){
 };
 window.addEventListener("popstate",function(){if(location.hash==="#ode"||location.hash==="#tf"){if(!leaving){sessEnd();mount(location.hash.slice(1));}}else window.__goHome();});
 var h=location.hash.slice(1);
-mount(h==="ode"||h==="tf"?h:"home");
-window.__mounted=true;
+setTimeout(function(){mount(h==="ode"||h==="tf"?h:"home");window.__mounted=true;},120);
 })();</script>
 </body></html>
