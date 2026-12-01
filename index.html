@@ -87,8 +87,9 @@ function paint(){
       any=true;
       var d="",dt=new Date(+r.d);if(!isNaN(dt))d=dt.toLocaleDateString(undefined,{month:"short",day:"numeric"});
       var n=Math.round(+r.n);
-      el.innerHTML='<div class="st"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="'+circlePath()+'"/></svg><b>'+Math.round(+r.last)+'%</b></div>'+
-        '<div class="meta"><b>'+Math.round(+r.s)+' / '+Math.round(+r.t)+' correct</b><small>Best '+Math.round(+r.best)+'% \u00b7 '+n+(n>1?' attempts':' attempt')+'</small>'+(d?'<small>Last taken '+d+'</small>':'')+'</div>';
+      var avg=isFinite(+r.sum)?Math.round(+r.sum/n):Math.round(+r.last);
+      el.innerHTML='<div class="st"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="'+circlePath()+'"/></svg><b>'+avg+'%</b></div>'+
+        '<div class="meta"><b>'+n+(n>1?' attempts':' attempt')+'</b><small>Average score</small><small>Best '+Math.round(+r.best)+'% \u00b7 Last '+Math.round(+r.last)+'%</small>'+(d?'<small>Last taken '+d+'</small>':'')+'</div>';
       ac.textContent="Review again \u203a";
     }else{
       el.innerHTML='<div class="none">Not taken yet. Tap Check answers inside to record a score.</div>';
@@ -96,8 +97,13 @@ function paint(){
     }
   });
 }
+function goFs(){
+  var el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;
+  if(!f||document.fullscreenElement||document.webkitFullscreenElement)return;
+  try{var r=f.call(el);if(r&&r.catch)r.catch(function(){});}catch(e){}
+}
 function open(o){
-  if(busy)return;busy=true;
+  if(busy)return;busy=true;goFs();
   var l=o.querySelector(".L");
   l.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 100 100" preserveAspectRatio="none" style="transform:rotate('+rnd(-25,25)+'deg) scale('+rnd(.95,1.2)+','+rnd(.95,1.15)+')"><path d="'+circlePath()+'"/></svg>');
   var c=l.querySelector("path");c.setAttribute("pathLength","1");c.style.vectorEffect="none";c.style.strokeWidth="6.5";c.style.strokeDasharray="1";
@@ -109,7 +115,10 @@ hw.addEventListener("keydown",function(e){var o=e.target.closest&&e.target.close
 window.addEventListener("pageshow",function(){busy=false;paint();});
 paint();
 </script>
-<script type="text/x-tpl" id="c-ode">#tb #home{display:inline-flex;align-items:center;justify-content:center;padding:7px 11px}
+<script type="text/x-tpl" id="c-ode">#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);z-index:30;width:max-content;max-width:calc(100vw - 24px);text-align:center;pointer-events:none;background:#1d6fe8;color:#fff;padding:8px 16px 9px;border-radius:2px;box-shadow:0 2px 6px #0004;font:700 24px/1.1 Caveat,"Segoe Print","Bradley Hand",cursive;opacity:0;transform:translate(-50%,10px) rotate(-1.2deg);transition:opacity .25s,transform .25s}
+#toast.show{opacity:1;transform:translate(-50%,0) rotate(-1.2deg)}
+@media (min-width:700px){html.ph #toast{font-size:38px;padding:12px 24px 14px;bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}}
+#tb #home{display:inline-flex;align-items:center;justify-content:center;padding:7px 11px}
 #tb #home svg{display:block}
 
 :root{--bd:#d9d9d9;--tb:#fff;--fg:#1a1a1a;--bt:#1a1a1a;--bf:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -173,7 +182,7 @@ html.zm body{width:max-content;min-width:100%}html.zm #tb{width:100vw}
 #tour{position:fixed;inset:0;z-index:20;display:none}
 #tour.show{display:block}
 #spot{position:fixed;border:3px solid #1d6fe8;border-radius:10px;box-shadow:0 0 0 200vmax #0009;pointer-events:none}
-#card{position:fixed;left:50%;transform:translateX(-50%);width:min(360px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:#fff;color:#111;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px #0006;font:15px/1.45 system-ui,sans-serif}
+#card{position:fixed;left:50%;transform:translateX(-50%);width:min(360px,calc(100% - 24px));max-height:calc(100% - 112px);overflow:auto;background:#fff;color:#111;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px #0006;font:15px/1.45 system-ui,sans-serif}
 #card h2{margin:0 0 5px;font-size:18px}#card p{margin:0 0 12px}
 #card small{color:#666}
 #card .tn{display:flex;align-items:center;gap:8px;margin-top:6px}
@@ -505,16 +514,16 @@ function place(){
   if(ti<0)return;
   card.style.cssText="";
   if(STEPS[ti].t==="#pad"){card.style.left="12px";card.style.transform="none";card.style.width=Math.min(640,pad.getBoundingClientRect().left-24)+"px";if(document.documentElement.clientWidth<700)card.style.width=Math.min(360,pad.getBoundingClientRect().left-24)+"px";}
-  var st=STEPS[ti],el=st.t&&document.querySelector(st.t),W=document.documentElement.clientWidth,H=window.innerHeight,c=card.style;
+  var st=STEPS[ti],el=st.t&&document.querySelector(st.t),W=document.documentElement.clientWidth,H=window.innerHeight,B=100,c=card.style;
   spot.classList.toggle("soft",!!st.d&&st.d!=="answer");
-  if(!el){spot.style.cssText="left:50%;top:50%;width:0;height:0;border:0";c.top=(st.d?Math.max(12,H-card.offsetHeight-12):Math.max(12,(H-card.offsetHeight)/2))+"px";return;}
+  if(!el){spot.style.cssText="left:50%;top:50%;width:0;height:0;border:0";c.top=(st.d?Math.max(12,H-card.offsetHeight-B):Math.max(12,(H-card.offsetHeight)/2))+"px";return;}
   var r=el.getBoundingClientRect(),g=5;
   var x=Math.max(2,r.left-g),y=Math.max(2,r.top-g),w=Math.min(W-2,r.right+g)-x,h=Math.min(H-2,r.bottom+g)-y;
   spot.style.cssText="left:"+x+"px;top:"+y+"px;width:"+w+"px;height:"+h+"px";
   var ch=card.offsetHeight,top;
-  if(st.d&&st.d!=="answer")top=H-ch-12;else if(y+h+12+ch<=H-12)top=y+h+12;else if(y-12-ch>=12)top=y-12-ch;else top=H-ch-12;
+  if(st.d&&st.d!=="answer")top=H-ch-B;else if(y+h+12+ch<=H-B)top=y+h+12;else if(y-12-ch>=12)top=y-12-ch;else top=H-ch-B;
   c.top=Math.max(12,top)+"px";
-  if(st.t==="#pad"){c.top=Math.max(12,H-card.offsetHeight-12)+"px";}
+  if(st.t==="#pad"){c.top=Math.max(12,H-card.offsetHeight-B)+"px";}
 }
 var run=0,snap=null,H$=document.getElementById("hand"),rip=document.getElementById("rip");
 function copy(o){var r={},k;for(k in o)r[k]=o[k];return r;}
@@ -741,12 +750,22 @@ startRem();
 
 ;document.getElementById("home").onclick=function(){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){try{location.hash="";}catch(x){}}location.reload();};
 function saveScore(){var s=0,a=0;D.forEach(function(x,n){if(sel[n]!==undefined){a++;if(ver[n][sel[n]]===x.a)s++;}});
-  if(!a)return;
+  if(!a){toast("Answer at least one question to record an attempt");return;}
   try{var o=JSON.parse(localStorage.getItem("csamScores")||"{}")||{},r=o["ode"]||{n:0,best:0},p=Math.round(s/D.length*100);
-    r.s=s;r.t=D.length;r.last=p;r.best=Math.max(r.best||0,p);r.n=(r.n||0)+1;r.d=Date.now();o["ode"]=r;
-    localStorage.setItem("csamScores",JSON.stringify(o));}catch(e){}
-}</script>
-<script type="text/x-tpl" id="c-tf">#tb #home{display:inline-flex;align-items:center;justify-content:center;padding:7px 11px}
+    if(r.sum===undefined)r.sum=(r.last||0)*(r.n||0);r.sum+=p;r.s=s;r.t=D.length;r.last=p;r.best=Math.max(r.best||0,p);r.n=(r.n||0)+1;r.d=Date.now();o["ode"]=r;
+    localStorage.setItem("csamScores",JSON.stringify(o));toast("Attempt recorded");}catch(e){}
+}
+function toast(m){
+  var t=document.getElementById("toast");
+  if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.appendChild(t);}
+  t.textContent=m;t.className="";void t.offsetWidth;t.className="show";
+  clearTimeout(t._h);t._h=setTimeout(function(){t.className="";},2600);
+}
+</script>
+<script type="text/x-tpl" id="c-tf">#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);z-index:30;width:max-content;max-width:calc(100vw - 24px);text-align:center;pointer-events:none;background:#1d6fe8;color:#fff;padding:8px 16px 9px;border-radius:2px;box-shadow:0 2px 6px #0004;font:700 24px/1.1 Caveat,"Segoe Print","Bradley Hand",cursive;opacity:0;transform:translate(-50%,10px) rotate(-1.2deg);transition:opacity .25s,transform .25s}
+#toast.show{opacity:1;transform:translate(-50%,0) rotate(-1.2deg)}
+@media (min-width:700px){html.ph #toast{font-size:38px;padding:12px 24px 14px;bottom:calc(env(safe-area-inset-bottom,0px) + 40px)}}
+#tb #home{display:inline-flex;align-items:center;justify-content:center;padding:7px 11px}
 #tb #home svg{display:block}
 
 :root{--bd:#d9d9d9;--tb:#fff;--fg:#1a1a1a;--bt:#1a1a1a;--bf:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -819,7 +838,7 @@ html.zm body{width:max-content;min-width:100%}html.zm #tb{width:100vw}
 #tour{position:fixed;inset:0;z-index:20;display:none}
 #tour.show{display:block}
 #spot{position:fixed;border:3px solid #1d6fe8;border-radius:10px;box-shadow:0 0 0 200vmax #0009;pointer-events:none}
-#card{position:fixed;left:50%;transform:translateX(-50%);width:min(360px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto;background:#fff;color:#111;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px #0006;font:15px/1.45 system-ui,sans-serif}
+#card{position:fixed;left:50%;transform:translateX(-50%);width:min(360px,calc(100% - 24px));max-height:calc(100% - 112px);overflow:auto;background:#fff;color:#111;border-radius:14px;padding:14px 16px;box-shadow:0 8px 30px #0006;font:15px/1.45 system-ui,sans-serif}
 #card h2{margin:0 0 5px;font-size:18px}#card p{margin:0 0 12px}
 #card small{color:#666}
 #card .tn{display:flex;align-items:center;gap:8px;margin-top:6px}
@@ -1031,16 +1050,16 @@ function place(){
   if(ti<0)return;
   card.style.cssText="";
   if(STEPS[ti].t==="#pad"){card.style.left="12px";card.style.transform="none";card.style.width=Math.min(640,pad.getBoundingClientRect().left-24)+"px";if(document.documentElement.clientWidth<700)card.style.width=Math.min(360,pad.getBoundingClientRect().left-24)+"px";}
-  var st=STEPS[ti],el=st.t&&document.querySelector(st.t),W=document.documentElement.clientWidth,H=window.innerHeight,c=card.style;
+  var st=STEPS[ti],el=st.t&&document.querySelector(st.t),W=document.documentElement.clientWidth,H=window.innerHeight,B=100,c=card.style;
   spot.classList.toggle("soft",!!st.d&&st.d!=="answer");
-  if(!el){spot.style.cssText="left:50%;top:50%;width:0;height:0;border:0";c.top=(st.d?Math.max(12,H-card.offsetHeight-12):Math.max(12,(H-card.offsetHeight)/2))+"px";return;}
+  if(!el){spot.style.cssText="left:50%;top:50%;width:0;height:0;border:0";c.top=(st.d?Math.max(12,H-card.offsetHeight-B):Math.max(12,(H-card.offsetHeight)/2))+"px";return;}
   var r=el.getBoundingClientRect(),g=5;
   var x=Math.max(2,r.left-g),y=Math.max(2,r.top-g),w=Math.min(W-2,r.right+g)-x,h=Math.min(H-2,r.bottom+g)-y;
   spot.style.cssText="left:"+x+"px;top:"+y+"px;width:"+w+"px;height:"+h+"px";
   var ch=card.offsetHeight,top;
-  if(st.d&&st.d!=="answer")top=H-ch-12;else if(y+h+12+ch<=H-12)top=y+h+12;else if(y-12-ch>=12)top=y-12-ch;else top=H-ch-12;
+  if(st.d&&st.d!=="answer")top=H-ch-B;else if(y+h+12+ch<=H-B)top=y+h+12;else if(y-12-ch>=12)top=y-12-ch;else top=H-ch-B;
   c.top=Math.max(12,top)+"px";
-  if(st.t==="#pad"){c.top=Math.max(12,H-card.offsetHeight-12)+"px";}
+  if(st.t==="#pad"){c.top=Math.max(12,H-card.offsetHeight-B)+"px";}
 }
 var run=0,snap=null,H$=document.getElementById("hand"),rip=document.getElementById("rip");
 function copy(o){var r={},k;for(k in o)r[k]=o[k];return r}
@@ -1220,26 +1239,37 @@ startRem();
 
 ;document.getElementById("home").onclick=function(){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){try{location.hash="";}catch(x){}}location.reload();};
 function saveScore(){var s=0,a=0;D.forEach(function(x,n){if(sel[n]){a++;if(sel[n]===x.a)s++;}});
-  if(!a)return;
+  if(!a){toast("Answer at least one question to record an attempt");return;}
   try{var o=JSON.parse(localStorage.getItem("csamScores")||"{}")||{},r=o["tf"]||{n:0,best:0},p=Math.round(s/D.length*100);
-    r.s=s;r.t=D.length;r.last=p;r.best=Math.max(r.best||0,p);r.n=(r.n||0)+1;r.d=Date.now();o["tf"]=r;
-    localStorage.setItem("csamScores",JSON.stringify(o));}catch(e){}
-}</script>
+    if(r.sum===undefined)r.sum=(r.last||0)*(r.n||0);r.sum+=p;r.s=s;r.t=D.length;r.last=p;r.best=Math.max(r.best||0,p);r.n=(r.n||0)+1;r.d=Date.now();o["tf"]=r;
+    localStorage.setItem("csamScores",JSON.stringify(o));toast("Attempt recorded");}catch(e){}
+}
+function toast(m){
+  var t=document.getElementById("toast");
+  if(!t){t=document.createElement("div");t.id="toast";t.setAttribute("role","status");document.body.appendChild(t);}
+  t.textContent=m;t.className="";void t.offsetWidth;t.className="show";
+  clearTimeout(t._h);t._h=setTimeout(function(){t.className="";},2600);
+}
+</script>
 <script>(function(){
 var T=function(id){return document.getElementById(id).textContent;};
 var TITLES={home:"CSAM Final Exam Reviewer",ode:"CSAM 211 Test Paper",tf:"Final Exam Reviewer \u2013 True or False"};
 var st=null;
+var VP={home:"width=device-width, initial-scale=1, viewport-fit=cover",app:"width=820, user-scalable=yes, maximum-scale=5, viewport-fit=cover"};
 function mount(k){
+  var vp=document.getElementById("vp");if(vp)vp.setAttribute("content",k==="home"?VP.home:VP.app);
   if(st)st.parentNode.removeChild(st);
   st=document.createElement("style");st.textContent=T("c-"+k);document.head.appendChild(st);
   document.getElementById("app").innerHTML=T("b-"+k);
   document.title=TITLES[k];
   var s=document.createElement("script");s.textContent=T("j-"+k);document.body.appendChild(s);
   window.scrollTo(0,0);
+  if(document.fullscreenElement||document.webkitFullscreenElement)document.dispatchEvent(new Event("fullscreenchange"));
+  if(k!=="home"){setTimeout(function(){window.dispatchEvent(new Event("resize"));},120);setTimeout(function(){window.dispatchEvent(new Event("resize"));},450);}
 }
 window.__launch=function(k){
   try{history.pushState(null,"","#"+k);}catch(e){try{location.hash="#"+k;}catch(x){}}
-  if(location.hash==="#"+k)location.reload();else mount(k);
+  mount(k);
 };
 window.addEventListener("popstate",function(){location.reload();});
 var h=location.hash.slice(1);
