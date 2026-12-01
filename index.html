@@ -796,9 +796,9 @@ function hdShine(){
     setTimeout(function(){b.classList.remove("shine");},3700);
     clearTimeout(hdTipT);hdTipT=setTimeout(function(){hdTip.classList.remove("on");},3700);
   }
-  setTimeout(hdShine,18000+Math.random()*9000);
+  setTimeout(hdShine,9000+Math.random()*10000);
 }
-setTimeout(hdShine,18000+Math.random()*9000);
+setTimeout(hdShine,9000+Math.random()*10000);
 function startRem(){setTimeout(remTick,60000+Math.random()*150000);}
 function replace(){place();setTimeout(place,350);if(isFs())setTimeout(openHint,700);}
 window.addEventListener("resize",replace);
